@@ -892,31 +892,19 @@ select:focus-visible {
   justify-content: space-between;
   gap: 18px;
   padding: 25px 31px;
+  padding-right: 104px;
   overflow: hidden;
   background: #1d263a;
   color: #fff;
 }
 
-.dialog-header::after {
-  position: absolute;
-  top: -96px;
-  right: 90px;
-  width: 240px;
-  height: 240px;
-  border: 1px solid rgb(255 255 255 / 6%);
-  border-radius: 50%;
-  box-shadow: 0 0 0 38px rgb(255 255 255 / 3%), 0 0 0 80px rgb(255 255 255 / 2%);
-  content: '';
-  pointer-events: none;
-}
-
 .dialog-title-group {
   position: relative;
   z-index: 1;
-}
-
-.dialog-header .section-kicker {
-  color: #abb5d1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 600px;
 }
 
 .dialog-header h2,
@@ -929,43 +917,33 @@ select:focus-visible {
   letter-spacing: -0.04em;
 }
 
-.dialog-header > p {
-  max-width: 600px;
-  margin: 0;
+.dialog-description {
+  margin: 2px 0 0;
   color: #b7bfd1;
   font-size: 13px;
   line-height: 1.55;
-}
-
-.dialog-title-input {
-  display: block;
-  width: min(520px, 65vw);
-  padding: 3px 6px;
-  border: 1px solid #53617b;
-  border-radius: 5px;
-  background: #28344b;
-  font-size: 22px;
+  text-align: left;
 }
 
 .dialog-description-input {
-  position: absolute;
-  z-index: 2;
-  right: 78px;
-  bottom: 19px;
-  left: 31px;
-  width: min(610px, calc(100% - 150px));
-  padding: 4px 6px;
-  border: 1px solid #53617b;
-  border-radius: 5px;
-  background: #28344b;
-  color: #d7dced;
+  width: min(100%, 560px);
+  min-height: 54px;
+  margin-top: 2px;
+  padding: 7px 9px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 6px;
+  background: rgb(255 255 255 / 7%);
+  color: #fff;
+  font: inherit;
   font-size: 13px;
   line-height: 1.5;
   resize: vertical;
 }
 
 .dialog-header-actions {
-  position: relative;
+  position: absolute;
+  top: 20px;
+  right: 20px;
   z-index: 2;
   display: flex;
   gap: 8px;
@@ -2404,10 +2382,7 @@ select:focus-visible {
   }
 
   .dialog-description-input {
-    right: 68px;
-    bottom: 13px;
-    left: 19px;
-    width: calc(100% - 90px);
+    width: 100%;
   }
 
   .metric-grid {

@@ -724,6 +724,17 @@ function CanvasDialog({ block, editing, onClose, onBlockChange, onAddMetric, onD
             ) : (
               <h2 id="dialog-title">{block.title}</h2>
             )}
+            {editing ? (
+              <textarea
+                className="dialog-description-input"
+                value={block.description}
+                onChange={(event) => updateBlock({ description: event.target.value })}
+                aria-label="Descripción del cuadro"
+                rows={2}
+              />
+            ) : (
+              <p className="dialog-description">{block.description}</p>
+            )}
           </div>
           <div className="dialog-header-actions">
             <button className="icon-button on-dark" onClick={onClose} aria-label="Reducir cuadro">
@@ -733,17 +744,6 @@ function CanvasDialog({ block, editing, onClose, onBlockChange, onAddMetric, onD
               <X size={19} />
             </button>
           </div>
-          {editing ? (
-            <textarea
-              className="dialog-description-input"
-              value={block.description}
-              onChange={(event) => updateBlock({ description: event.target.value })}
-              aria-label="Descripción del cuadro"
-              rows={2}
-            />
-          ) : (
-            <p>{block.description}</p>
-          )}
         </header>
 
         <div className="dialog-content">
