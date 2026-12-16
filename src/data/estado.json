@@ -1,5 +1,703 @@
 {
-  "guardadoEn": 0,
-  "canvas": null,
-  "datos": null
+  "guardadoEn": 1797454069948,
+  "canvas": [
+    {
+      "id": "problem",
+      "title": "Problema",
+      "description": "Los retos más importantes que enfrenta el cliente.",
+      "accent": "#e77b63",
+      "metrics": [
+        {
+          "id": "1797454057465-acfaba",
+          "title": "fueron leídos (90 %), y 14 de 15 de «solicitud cancelada»",
+          "value": "90",
+          "trend": "Fuente importada"
+        }
+      ],
+      "charts": [
+        {
+          "id": "g1",
+          "title": "Embudo de la solicitud (22 reales)",
+          "type": "bar",
+          "labels": [
+            "Creada",
+            "Precio IA",
+            "Aviso",
+            "Oferta",
+            "Servicio",
+            "Pago app"
+          ],
+          "values": [
+            22,
+            22,
+            4,
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "title": "Dónde se pierde la plata",
+          "headers": [
+            "Estado",
+            "Solicitudes",
+            "Plata"
+          ],
+          "rows": [
+            [
+              "Canceladas",
+              "10",
+              "₡229.358"
+            ],
+            [
+              "Estancadas (abiertas)",
+              "11",
+              "₡287.072"
+            ],
+            [
+              "Completada",
+              "1",
+              "₡35.640"
+            ]
+          ]
+        }
+      ],
+      "legacyKey": "prob",
+      "content": "Implicación para HOMY. El problema es acotado y técnico, no de mercado. Persistir el precio de la IA y\n\nasegurar el aviso a los técnicos son las correcciones con mayor retorno.\n\nfueron leídos (90 %), y 14 de 15 de «solicitud cancelada». El problema no es la atención de los técnicos, sino",
+      "subFields": [
+        {
+          "id": "alternative",
+          "legacyKey": "alt",
+          "title": "Cómo se manifiesta",
+          "value": "Los clientes cancelan casi de inmediato (9 de 10 en menos de 10 min) o esperan hasta rendirse: las estancadas llevan 29 d 9 h abiertas en promedio."
+        }
+      ]
+    },
+    {
+      "id": "segments",
+      "title": "Segmentos de clientes",
+      "description": "Personas y organizaciones a las que servimos.",
+      "accent": "#5e8fd7",
+      "metrics": [
+        {
+          "id": "1797454057465-q98kh7",
+          "title": "Periodo analizado: 2 de noviembre – 4 de diciembre de 2026 (solicitudes ",
+          "value": "2",
+          "trend": "Fuente importada"
+        },
+        {
+          "id": "1797454057465-a2hrmx",
+          "title": "2026",
+          "value": "2026",
+          "trend": "Fuente importada"
+        }
+      ],
+      "charts": [
+        {
+          "id": "1797454057465-i4dyr5",
+          "title": "Cifras identificadas en el documento",
+          "type": "bar",
+          "labels": [
+            "Periodo analizado   de",
+            "Dato 2"
+          ],
+          "values": [
+            2,
+            2026
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "title": "Demanda vs. cobertura por provincia",
+          "headers": [
+            "Provincia",
+            "Solicitudes",
+            "Técnicos disp."
+          ],
+          "rows": [
+            [
+              "San José",
+              "12",
+              "27"
+            ],
+            [
+              "Cartago",
+              "5",
+              "10"
+            ],
+            [
+              "Puntarenas",
+              "2",
+              "4"
+            ],
+            [
+              "Alajuela",
+              "1",
+              "11"
+            ],
+            [
+              "Heredia",
+              "1",
+              "6"
+            ],
+            [
+              "Guanacaste",
+              "1",
+              "3"
+            ]
+          ]
+        }
+      ],
+      "legacyKey": "cus",
+      "content": "Clientes reales: se excluyen los usuarios marcados como prueba o internos en la tabla de clasificación. •\n\nPeriodo analizado: 2 de noviembre – 4 de diciembre de 2026 (solicitudes de clientes reales)\n\n2026. Se excluyen las cuentas de prueba e internas, de modo que cada número refleja solo a clientes reales.",
+      "subFields": [
+        {
+          "id": "early-adopters",
+          "legacyKey": "ea",
+          "title": "Adoptantes tempranos",
+          "value": "4 de 16 clientes volvieron a pedir pese a no recibir respuesta; 68,2 % de las solicitudes eligió SINPE Móvil."
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "title": "Propuesta de valor única",
+      "description": "La razón clara por la que elegirán nuestra solución.",
+      "accent": "#896bd0",
+      "metrics": [
+        {
+          "id": "m1",
+          "title": "Precio calculado por la IA",
+          "value": "22 de 22",
+          "trend": "< 1 min"
+        },
+        {
+          "id": "m2",
+          "title": "Precio promedio de la IA",
+          "value": "₡25.094",
+          "trend": "US$56"
+        }
+      ],
+      "charts": [
+        {
+          "id": "g1",
+          "title": "Solicitudes por rango de precio de la IA",
+          "type": "bar",
+          "labels": [
+            "< 15 mil",
+            "15–20 mil",
+            "20–25 mil",
+            "25–35 mil",
+            "≥ 35 mil"
+          ],
+          "values": [
+            3,
+            4,
+            11,
+            1,
+            3
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "title": "Distribución del precio de la IA",
+          "headers": [
+            "Medida",
+            "Precio"
+          ],
+          "rows": [
+            [
+              "Mínimo",
+              "₡6.668"
+            ],
+            [
+              "Percentil 25",
+              "₡17.722"
+            ],
+            [
+              "Mediana",
+              "₡21.407"
+            ],
+            [
+              "Percentil 75",
+              "₡23.864"
+            ],
+            [
+              "Máximo",
+              "₡88.965"
+            ]
+          ]
+        }
+      ],
+      "legacyKey": "uvp",
+      "content": "dentro de la app, o dar beneficios al cliente que paga ahí, como garantía o soporte.",
+      "subFields": [
+        {
+          "id": "high-concept",
+          "legacyKey": "hlc",
+          "title": "Concepto de alto nivel",
+          "value": "Pedir un servicio, ver el precio de la IA y tener un técnico asignado en minutos (el único servicio completado se cerró en 1 h 43 min)."
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "title": "Solución",
+      "description": "Las funciones principales que resuelven el problema.",
+      "accent": "#42a58a",
+      "metrics": [
+        {
+          "id": "1797454057465-drho05",
+          "title": "Los clientes pidieron servicios por ₡ 552.070 (US$1.240)",
+          "value": "552.070",
+          "trend": "Fuente importada"
+        },
+        {
+          "id": "1797454057465-ob0kso",
+          "title": "Solo se completó uno, por ₡ 35.640 (US$80), y no se",
+          "value": "35.640",
+          "trend": "Fuente importada"
+        }
+      ],
+      "charts": [
+        {
+          "id": "1797454057465-udvdg8",
+          "title": "Cifras identificadas en el documento",
+          "type": "bar",
+          "labels": [
+            "Los clientes pidieron ",
+            "Solo se completó uno, ",
+            "La tasa de conversión ",
+            "Hay"
+          ],
+          "values": [
+            552.07,
+            35.64,
+            1,
+            63
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "title": "Estado de las funciones clave",
+          "headers": [
+            "Función",
+            "Estado"
+          ],
+          "rows": [
+            [
+              "Precio calculado por IA",
+              "Funciona (22 de 22)"
+            ],
+            [
+              "Precio guardado en la solicitud",
+              "Falla (0 de 22)"
+            ],
+            [
+              "Aviso a técnicos",
+              "Parcial (4 de 22)"
+            ],
+            [
+              "Pago dentro de la app",
+              "Sin uso real (0)"
+            ]
+          ]
+        }
+      ],
+      "legacyKey": "sol",
+      "content": "servicio completado de espera acumulada de\n\nLos clientes pidieron servicios por ₡ 552.070 (US$1.240). Solo se completó uno, por ₡ 35.640 (US$80), y no se\n\nLa tasa de conversión es de 1 en 22 (4,5 %), y de 0 % si solo se cuentan los servicios pagados en la app. Hay 63",
+      "subFields": []
+    },
+    {
+      "id": "channels",
+      "title": "Canales",
+      "description": "Cómo llegamos a los clientes y entregamos valor.",
+      "accent": "#dfa94c",
+      "metrics": [
+        {
+          "id": "m1",
+          "title": "Solicitudes con aviso",
+          "value": "4 de 22",
+          "trend": "18 %"
+        },
+        {
+          "id": "m2",
+          "title": "Aviso en solicitud completada",
+          "value": "36 seg",
+          "trend": "cuando sale"
+        }
+      ],
+      "charts": [
+        {
+          "id": "g1",
+          "title": "Avisos enviados por tipo",
+          "type": "bar",
+          "labels": [
+            "Cuenta verificada",
+            "Nueva solicitud",
+            "Cancelada",
+            "Otros"
+          ],
+          "values": [
+            81,
+            21,
+            15,
+            3
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "title": "Avisos a técnicos: enviados vs. leídos",
+          "headers": [
+            "Aviso",
+            "Enviados",
+            "Leídos"
+          ],
+          "rows": [
+            [
+              "Cuenta verificada",
+              "81",
+              "33"
+            ],
+            [
+              "Nueva solicitud disponible",
+              "21",
+              "19"
+            ],
+            [
+              "Solicitud cancelada",
+              "15",
+              "14"
+            ]
+          ]
+        }
+      ],
+      "legacyKey": "can",
+      "content": "La distribución del precio que calcula la IA y el resultado de las solicitudes según su rango de precio.\n\nconfirmar su comisión real y su costo de adquisición de clientes.\n\nservicio y su costo de adquisición de clientes. Con esos dos datos, Syderal completará el business case",
+      "subFields": []
+    },
+    {
+      "id": "revenue",
+      "title": "Flujos de ingresos",
+      "description": "Cómo genera ingresos el negocio.",
+      "accent": "#4caa9b",
+      "metrics": [
+        {
+          "id": "1797454057465-zjyfgx",
+          "title": "Los montos en dólares usan el USD al tipo de cambio de venta BCCR del 15",
+          "value": "15",
+          "trend": "Fuente importada"
+        },
+        {
+          "id": "1797454057465-mj7mql",
+          "title": "La IA calculó un precio para las 22",
+          "value": "22",
+          "trend": "Fuente importada"
+        }
+      ],
+      "charts": [
+        {
+          "id": "1797454057465-9zjyqp",
+          "title": "Cifras identificadas en el documento",
+          "type": "bar",
+          "labels": [
+            "Los montos en dólares ",
+            "La IA calculó un preci"
+          ],
+          "values": [
+            15,
+            22
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "title": "Escenarios de ingreso (comisión supuesta)",
+          "headers": [
+            "Escenario",
+            "Plata cerrada",
+            "Comisión 20 %"
+          ],
+          "rows": [
+            [
+              "Actual (1 de 22)",
+              "₡35.640",
+              "₡7.128"
+            ],
+            [
+              "Cierre 30 %",
+              "₡165.621",
+              "₡33.124"
+            ],
+            [
+              "Cierre 50 %",
+              "₡276.035",
+              "₡55.207"
+            ],
+            [
+              "Cierre 80 %",
+              "₡441.656",
+              "₡88.331"
+            ]
+          ]
+        }
+      ],
+      "legacyKey": "rev",
+      "content": "el ingreso de HOMY. El ingreso de HOMY sería esa cifra multiplicada por su comisión.\n\nLos montos en dólares usan el USD al tipo de cambio de venta BCCR del 15/12/2026 ( ₡ 445,11). El colón es la cifra principal.\n\nEl proceso no falla por falta de técnicos ni por la inteligencia artificial. La IA calculó un precio para las 22",
+      "subFields": []
+    },
+    {
+      "id": "costs",
+      "title": "Estructura de costos",
+      "description": "Los costos principales para operar el modelo.",
+      "accent": "#db785d",
+      "metrics": [
+        {
+          "id": "m1",
+          "title": "Comisión real por servicio",
+          "value": "Por confirmar",
+          "trend": "dato de HOMY"
+        },
+        {
+          "id": "m2",
+          "title": "Costo de adquisición",
+          "value": "Por confirmar",
+          "trend": "dato de HOMY"
+        }
+      ],
+      "charts": [
+        {
+          "id": "g1",
+          "title": "Costo de oportunidad: plata perdida (miles de ₡)",
+          "type": "bar",
+          "labels": [
+            "Canceladas",
+            "Estancadas"
+          ],
+          "values": [
+            229.4,
+            287.1
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "title": "Datos pendientes para el business case",
+          "headers": [
+            "Dato",
+            "Estado"
+          ],
+          "rows": [
+            [
+              "Comisión real por servicio",
+              "Pendiente de HOMY"
+            ],
+            [
+              "Costo de adquisición de clientes",
+              "Pendiente de HOMY"
+            ]
+          ]
+        }
+      ],
+      "legacyKey": "cost",
+      "content": "mayor impacto antes de cualquier inversión en crecimiento.\n\na todos los técnicos disponibles de la zona es una corrección de bajo costo y alto impacto.\n\nconfirmar su comisión real y su costo de adquisición de clientes.",
+      "subFields": []
+    },
+    {
+      "id": "metrics",
+      "title": "Métricas clave",
+      "description": "Indicadores que muestran si el negocio progresa.",
+      "accent": "#5b7de2",
+      "metrics": [
+        {
+          "id": "1797454057465-bxi4kz",
+          "title": "La tasa de conversión es de 1 en 22 (4,5 %), y de 0 % si solo se cuentan",
+          "value": "1",
+          "trend": "Fuente importada"
+        },
+        {
+          "id": "1797454057465-n93uck",
+          "title": "Hay 63",
+          "value": "63",
+          "trend": "Fuente importada"
+        }
+      ],
+      "charts": [
+        {
+          "id": "1797454057465-9lpa2i",
+          "title": "Cifras identificadas en el documento",
+          "type": "bar",
+          "labels": [
+            "La tasa de conversión ",
+            "Hay"
+          ],
+          "values": [
+            1,
+            63
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "title": "Indicadores del producto",
+          "headers": [
+            "Indicador",
+            "Actual",
+            "Objetivo"
+          ],
+          "rows": [
+            [
+              "Solicitudes con aviso",
+              "4 de 22",
+              "Todas"
+            ],
+            [
+              "Precio guardado",
+              "0 de 22",
+              "22 de 22"
+            ],
+            [
+              "Solicitudes con técnico en 30 min",
+              "Por medir",
+              "80 %"
+            ],
+            [
+              "Técnicos con pagos activos",
+              "2 de 87",
+              "Obligatorio"
+            ]
+          ]
+        }
+      ],
+      "legacyKey": "met",
+      "content": "La tasa de conversión es de 1 en 22 (4,5 %), y de 0 % si solo se cuentan los servicios pagados en la app. Hay 63\n\nusuarios sin clasificar. Sin este filtro, cualquier indicador mostraría seis veces más demanda de la que existe.\n\nLa plata pedida y la conversión por especialidad. La base no tiene nombres de categoría, así que se agrupa por",
+      "subFields": []
+    },
+    {
+      "id": "advantage",
+      "title": "Ventaja especial",
+      "description": "Lo que no se puede copiar o comprar fácilmente.",
+      "accent": "#6672c9",
+      "metrics": [
+        {
+          "id": "m1",
+          "title": "Técnicos por solicitud",
+          "value": "≥ 2",
+          "trend": "en cada provincia"
+        },
+        {
+          "id": "m2",
+          "title": "Clientes que insistieron",
+          "value": "4 de 16",
+          "trend": "sin respuesta"
+        }
+      ],
+      "charts": [
+        {
+          "id": "g1",
+          "title": "Técnicos disponibles por provincia",
+          "type": "bar",
+          "labels": [
+            "San José",
+            "Alajuela",
+            "Cartago",
+            "Heredia",
+            "Puntarenas",
+            "Guanacaste",
+            "Limón"
+          ],
+          "values": [
+            27,
+            11,
+            10,
+            6,
+            4,
+            3,
+            1
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "title": "Activos con los que ya cuenta HOMY",
+          "headers": [
+            "Activo",
+            "Nivel"
+          ],
+          "rows": [
+            [
+              "Técnicos disponibles",
+              "63 de 87"
+            ],
+            [
+              "Atención a los avisos",
+              "90 % leídos"
+            ],
+            [
+              "Precio de la IA (P25–P75)",
+              "₡17.722–₡23.864"
+            ]
+          ]
+        }
+      ],
+      "legacyKey": "unf",
+      "content": "Oferta de técnicos ya reclutada (63 disponibles, al menos 2 por solicitud en cada provincia con demanda), que leen el 90 % de los avisos, y precios de IA estables.",
+      "subFields": []
+    }
+  ],
+  "datos": {
+    "empresa": "HOMY",
+    "fecha": "15/12/2026",
+    "version": "v1",
+    "fv0": "93,5 %",
+    "ft0": "de la plata pedida se perdió: ₡516.430 de ₡552.070 (Informe Dashboard HOMY, 15/12/2026)",
+    "fv1": "351 d 19 h",
+    "ft1": "de espera acumulada de clientes en 14 solicitudes con tiempo medible (Informe Dashboard HOMY)",
+    "fv2": "0 de 22",
+    "ft2": "solicitudes con el monto cotizado guardado; solo 4 generaron aviso a un técnico (Informe Dashboard HOMY)",
+    "a_c0": "16",
+    "a_arpa": "6900",
+    "a_mg": "70",
+    "a_ch": "18.8",
+    "a_nw": "16",
+    "a_cac": "3.",
+    "a_fx": "300000",
+    "sal": "450000",
+    "ev": "4",
+    "es": "1.5",
+    "ed": "1500",
+    "cn0": "Desarrollo y tecnología",
+    "cp0": "40",
+    "cn1": "Técnicos y soporte",
+    "cp1": "20",
+    "cn2": "Marketing",
+    "cp2": "15",
+    "cn3": "Operación",
+    "cp3": "15",
+    "cn4": "Pagos y comisiones",
+    "cp4": "10",
+    "m_tam": "1700000",
+    "md_tam": "Hogares de Costa Rica (dato de prueba)",
+    "m_sam": "650000",
+    "md_sam": "Hogares de la Gran Área Metropolitana (dato de prueba)",
+    "m_som": "5000",
+    "md_som": "Hogares a captar a corto plazo (dato de prueba)",
+    "n": "2",
+    "role": "sales"
+  }
 }
