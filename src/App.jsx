@@ -26,9 +26,9 @@ import {
 
 const INITIAL_PASSWORD = 'Syderal!PlanEstrategia';
 const STORAGE_KEYS = {
-  canvas: 'syderal-lean-canvas',
+  canvas: 'syderal-lean-canvas-homy',
   password: 'syderal-access-password',
-  legacy: 'turnofacil:v5',
+  legacy: 'syderal-homy-datos:v1',
 };
 const SIM_DEFAULTS = {
   a_c0: 50,
@@ -51,26 +51,27 @@ const INITIAL_CANVAS = [
     description: 'Los retos más importantes que enfrenta el cliente.',
     accent: '#e77b63',
     metrics: [
-      { id: 'm1', title: 'Entrevistas realizadas', value: '24', trend: '+18%' },
-      { id: 'm2', title: 'Problema validado', value: '78%', trend: '+12%' },
+      { id: 'm1', title: 'Plata perdida', value: '₡516.430', trend: '93,5 %' },
+      { id: 'm2', title: 'Espera acumulada', value: '351 d 19 h', trend: '25 d 3 h prom.' },
     ],
     charts: [
       {
         id: 'g1',
-        title: 'Frecuencia del problema',
+        title: 'Embudo de la solicitud (22 reales)',
         type: 'bar',
-        labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
-        values: [12, 19, 16, 27],
+        labels: ['Creada', 'Precio IA', 'Aviso', 'Oferta', 'Servicio', 'Pago app'],
+        values: [22, 22, 4, 1, 1, 0],
       },
     ],
     tables: [
       {
         id: 't1',
-        title: 'Problemas identificados',
-        headers: ['Necesidad', 'Prioridad'],
+        title: 'Dónde se pierde la plata',
+        headers: ['Estado', 'Solicitudes', 'Plata'],
         rows: [
-          ['Procesos manuales', 'Alta'],
-          ['Falta de visibilidad', 'Media'],
+          ['Canceladas', '10', '₡229.358'],
+          ['Estancadas (abiertas)', '11', '₡287.072'],
+          ['Completada', '1', '₡35.640'],
         ],
       },
     ],
@@ -81,26 +82,30 @@ const INITIAL_CANVAS = [
     description: 'Personas y organizaciones a las que servimos.',
     accent: '#5e8fd7',
     metrics: [
-      { id: 'm1', title: 'Clientes potenciales', value: '1,240', trend: '+22%' },
-      { id: 'm2', title: 'Segmentos validados', value: '3', trend: '+1' },
+      { id: 'm1', title: 'Clientes reales', value: '16', trend: '4 recurrentes' },
+      { id: 'm2', title: 'Técnicos disponibles', value: '63', trend: 'de 87 registrados' },
     ],
     charts: [
       {
         id: 'g1',
-        title: 'Clientes por segmento',
+        title: 'Qué le pasó a cada cliente',
         type: 'bar',
-        labels: ['PyME', 'Startup', 'Empresa'],
-        values: [42, 28, 19],
+        labels: ['Solo estancadas', 'Solo canceladas', 'Canc. y estanc.', 'Completó'],
+        values: [9, 4, 2, 1],
       },
     ],
     tables: [
       {
         id: 't1',
-        title: 'Perfil objetivo',
-        headers: ['Segmento', 'Tamaño'],
+        title: 'Demanda vs. cobertura por provincia',
+        headers: ['Provincia', 'Solicitudes', 'Técnicos disp.'],
         rows: [
-          ['PyME tecnológica', '10–100'],
-          ['Startup en crecimiento', '5–50'],
+          ['San José', '12', '27'],
+          ['Cartago', '5', '10'],
+          ['Puntarenas', '2', '4'],
+          ['Alajuela', '1', '11'],
+          ['Heredia', '1', '6'],
+          ['Guanacaste', '1', '3'],
         ],
       },
     ],
@@ -111,26 +116,29 @@ const INITIAL_CANVAS = [
     description: 'La razón clara por la que elegirán nuestra solución.',
     accent: '#896bd0',
     metrics: [
-      { id: 'm1', title: 'Intención de compra', value: '84%', trend: '+9%' },
-      { id: 'm2', title: 'Satisfacción', value: '4.8/5', trend: '+0.4' },
+      { id: 'm1', title: 'Precio calculado por la IA', value: '22 de 22', trend: '< 1 min' },
+      { id: 'm2', title: 'Precio promedio de la IA', value: '₡25.094', trend: 'US$56' },
     ],
     charts: [
       {
         id: 'g1',
-        title: 'Valor percibido',
-        type: 'line',
-        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May'],
-        values: [48, 56, 61, 75, 84],
+        title: 'Solicitudes por rango de precio de la IA',
+        type: 'bar',
+        labels: ['< 15 mil', '15–20 mil', '20–25 mil', '25–35 mil', '≥ 35 mil'],
+        values: [3, 4, 11, 1, 3],
       },
     ],
     tables: [
       {
         id: 't1',
-        title: 'Beneficios clave',
-        headers: ['Beneficio', 'Impacto'],
+        title: 'Distribución del precio de la IA',
+        headers: ['Medida', 'Precio'],
         rows: [
-          ['Ahorro de tiempo', 'Alto'],
-          ['Decisiones claras', 'Alto'],
+          ['Mínimo', '₡6.668'],
+          ['Percentil 25', '₡17.722'],
+          ['Mediana', '₡21.407'],
+          ['Percentil 75', '₡23.864'],
+          ['Máximo', '₡88.965'],
         ],
       },
     ],
@@ -141,26 +149,28 @@ const INITIAL_CANVAS = [
     description: 'Las funciones principales que resuelven el problema.',
     accent: '#42a58a',
     metrics: [
-      { id: 'm1', title: 'Funciones probadas', value: '8', trend: '+2' },
-      { id: 'm2', title: 'Tasa de activación', value: '68%', trend: '+7%' },
+      { id: 'm1', title: 'Avisos de trabajo leídos', value: '90 %', trend: '19 de 21' },
+      { id: 'm2', title: 'Técnicos con pagos activos', value: '2 de 87', trend: '2,3 %' },
     ],
     charts: [
       {
         id: 'g1',
-        title: 'Uso de funciones',
+        title: 'Técnicos: de registrados a oferta',
         type: 'bar',
-        labels: ['Canvas', 'Reportes', 'Alertas', 'Exportar'],
-        values: [86, 64, 42, 31],
+        labels: ['Registrados', 'Disponibles', 'Con aviso', 'Leyeron', 'Ofertaron'],
+        values: [87, 63, 12, 11, 0],
       },
     ],
     tables: [
       {
         id: 't1',
-        title: 'Funciones del MVP',
+        title: 'Estado de las funciones clave',
         headers: ['Función', 'Estado'],
         rows: [
-          ['Panel de métricas', 'En prueba'],
-          ['Exportación PDF', 'Disponible'],
+          ['Precio calculado por IA', 'Funciona (22 de 22)'],
+          ['Precio guardado en la solicitud', 'Falla (0 de 22)'],
+          ['Aviso a técnicos', 'Parcial (4 de 22)'],
+          ['Pago dentro de la app', 'Sin uso real (0)'],
         ],
       },
     ],
@@ -171,26 +181,27 @@ const INITIAL_CANVAS = [
     description: 'Cómo llegamos a los clientes y entregamos valor.',
     accent: '#dfa94c',
     metrics: [
-      { id: 'm1', title: 'Leads del mes', value: '186', trend: '+31%' },
-      { id: 'm2', title: 'Conversión', value: '12.6%', trend: '+2.1%' },
+      { id: 'm1', title: 'Solicitudes con aviso', value: '4 de 22', trend: '18 %' },
+      { id: 'm2', title: 'Aviso en solicitud completada', value: '36 seg', trend: 'cuando sale' },
     ],
     charts: [
       {
         id: 'g1',
-        title: 'Leads por canal',
+        title: 'Avisos enviados por tipo',
         type: 'bar',
-        labels: ['Referidos', 'Web', 'Eventos', 'Redes'],
-        values: [48, 37, 24, 19],
+        labels: ['Cuenta verificada', 'Nueva solicitud', 'Cancelada', 'Otros'],
+        values: [81, 21, 15, 3],
       },
     ],
     tables: [
       {
         id: 't1',
-        title: 'Rendimiento de canales',
-        headers: ['Canal', 'Costo por lead'],
+        title: 'Avisos a técnicos: enviados vs. leídos',
+        headers: ['Aviso', 'Enviados', 'Leídos'],
         rows: [
-          ['Referidos', '$12'],
-          ['Sitio web', '$28'],
+          ['Cuenta verificada', '81', '33'],
+          ['Nueva solicitud disponible', '21', '19'],
+          ['Solicitud cancelada', '15', '14'],
         ],
       },
     ],
@@ -201,26 +212,35 @@ const INITIAL_CANVAS = [
     description: 'Cómo genera ingresos el negocio.',
     accent: '#4caa9b',
     metrics: [
-      { id: 'm1', title: 'Ingreso mensual', value: '$42,800', trend: '+16%' },
-      { id: 'm2', title: 'Ingreso promedio', value: '$214', trend: '+5%' },
+      { id: 'm1', title: 'Plata completada', value: '₡35.640', trend: 'US$80' },
+      { id: 'm2', title: 'Ingreso con cierre 50 % y comisión 20 %', value: '₡55.207', trend: 'US$124 · supuesto' },
     ],
     charts: [
       {
         id: 'g1',
-        title: 'Ingresos mensuales',
-        type: 'line',
-        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May'],
-        values: [24, 29, 31, 37, 43],
+        title: 'Ingreso de HOMY con comisión supuesta de 20 % (miles de ₡)',
+        type: 'bar',
+        labels: ['Actual', 'Cierre 30 %', 'Cierre 50 %', 'Cierre 80 %'],
+        values: [7.1, 33.1, 55.2, 88.3],
+      },
+      {
+        id: 'g2',
+        title: 'Método de pago elegido (22 solicitudes)',
+        type: 'bar',
+        labels: ['SINPE Móvil', 'Efectivo'],
+        values: [15, 7],
       },
     ],
     tables: [
       {
         id: 't1',
-        title: 'Fuentes de ingreso',
-        headers: ['Fuente', 'Participación'],
+        title: 'Escenarios de ingreso (comisión supuesta)',
+        headers: ['Escenario', 'Plata cerrada', 'Comisión 20 %'],
         rows: [
-          ['Suscripción', '72%'],
-          ['Servicios', '28%'],
+          ['Actual (1 de 22)', '₡35.640', '₡7.128'],
+          ['Cierre 30 %', '₡165.621', '₡33.124'],
+          ['Cierre 50 %', '₡276.035', '₡55.207'],
+          ['Cierre 80 %', '₡441.656', '₡88.331'],
         ],
       },
     ],
@@ -231,26 +251,26 @@ const INITIAL_CANVAS = [
     description: 'Los costos principales para operar el modelo.',
     accent: '#db785d',
     metrics: [
-      { id: 'm1', title: 'Costo operativo', value: '$18,400', trend: '−4%' },
-      { id: 'm2', title: 'Margen bruto', value: '57%', trend: '+6%' },
+      { id: 'm1', title: 'Comisión real por servicio', value: 'Por confirmar', trend: 'dato de HOMY' },
+      { id: 'm2', title: 'Costo de adquisición', value: 'Por confirmar', trend: 'dato de HOMY' },
     ],
     charts: [
       {
         id: 'g1',
-        title: 'Costos por categoría',
+        title: 'Costo de oportunidad: plata perdida (miles de ₡)',
         type: 'bar',
-        labels: ['Equipo', 'Tecnología', 'Ventas', 'Operación'],
-        values: [38, 24, 22, 16],
+        labels: ['Canceladas', 'Estancadas'],
+        values: [229.4, 287.1],
       },
     ],
     tables: [
       {
         id: 't1',
-        title: 'Costos principales',
-        headers: ['Categoría', 'Mensual'],
+        title: 'Datos pendientes para el business case',
+        headers: ['Dato', 'Estado'],
         rows: [
-          ['Equipo', '$8,200'],
-          ['Tecnología', '$4,100'],
+          ['Comisión real por servicio', 'Pendiente de HOMY'],
+          ['Costo de adquisición de clientes', 'Pendiente de HOMY'],
         ],
       },
     ],
@@ -261,26 +281,28 @@ const INITIAL_CANVAS = [
     description: 'Indicadores que muestran si el negocio progresa.',
     accent: '#5b7de2',
     metrics: [
-      { id: 'm1', title: 'Usuarios activos', value: '2,840', trend: '+24%' },
-      { id: 'm2', title: 'Retención mensual', value: '91%', trend: '+3%' },
+      { id: 'm1', title: 'Conversión', value: '4,5 %', trend: '1 de 22' },
+      { id: 'm2', title: 'Cancelaciones en < 10 min', value: '9 de 10', trend: 'mediana 36 seg' },
     ],
     charts: [
       {
         id: 'g1',
-        title: 'Usuarios activos',
+        title: 'Plata pedida por semana (miles de ₡)',
         type: 'line',
-        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May'],
-        values: [38, 45, 54, 68, 82],
+        labels: ['2 nov', '9 nov', '16 nov', '23 nov', '30 nov'],
+        values: [304.1, 57.6, 23.9, 63.0, 103.6],
       },
     ],
     tables: [
       {
         id: 't1',
         title: 'Indicadores del producto',
-        headers: ['Indicador', 'Objetivo'],
+        headers: ['Indicador', 'Actual', 'Objetivo'],
         rows: [
-          ['Retención', '> 85%'],
-          ['Activación', '> 65%'],
+          ['Solicitudes con aviso', '4 de 22', 'Todas'],
+          ['Precio guardado', '0 de 22', '22 de 22'],
+          ['Solicitudes con técnico en 30 min', 'Por medir', '80 %'],
+          ['Técnicos con pagos activos', '2 de 87', 'Obligatorio'],
         ],
       },
     ],
@@ -291,26 +313,27 @@ const INITIAL_CANVAS = [
     description: 'Lo que no se puede copiar o comprar fácilmente.',
     accent: '#6672c9',
     metrics: [
-      { id: 'm1', title: 'Alianzas activas', value: '7', trend: '+2' },
-      { id: 'm2', title: 'Ventaja diferencial', value: '86%', trend: '+11%' },
+      { id: 'm1', title: 'Técnicos por solicitud', value: '≥ 2', trend: 'en cada provincia' },
+      { id: 'm2', title: 'Clientes que insistieron', value: '4 de 16', trend: 'sin respuesta' },
     ],
     charts: [
       {
         id: 'g1',
-        title: 'Diferenciación percibida',
-        type: 'line',
-        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May'],
-        values: [52, 59, 63, 76, 86],
+        title: 'Técnicos disponibles por provincia',
+        type: 'bar',
+        labels: ['San José', 'Alajuela', 'Cartago', 'Heredia', 'Puntarenas', 'Guanacaste', 'Limón'],
+        values: [27, 11, 10, 6, 4, 3, 1],
       },
     ],
     tables: [
       {
         id: 't1',
-        title: 'Activos diferenciales',
+        title: 'Activos con los que ya cuenta HOMY',
         headers: ['Activo', 'Nivel'],
         rows: [
-          ['Metodología propia', 'Alto'],
-          ['Red de aliados', 'En expansión'],
+          ['Técnicos disponibles', '63 de 87'],
+          ['Atención a los avisos', '90 % leídos'],
+          ['Precio de la IA (P25–P75)', '₡17.722–₡23.864'],
         ],
       },
     ],
@@ -320,49 +343,61 @@ const INITIAL_CANVAS = [
 const CANVAS_CONTENT = {
   problem: {
     legacyKey: 'prob',
-    content: 'Procesos manuales que consumen tiempo y dificultan el seguimiento de resultados.',
-    subFields: [{ id: 'alternative', legacyKey: 'alt', title: 'Alternativas existentes', value: 'Hojas de cálculo y herramientas desconectadas.' }],
+    content: 'El 93,5 % de la demanda real se pierde: la IA calcula el precio, pero el monto no se guarda (0 de 22) y solo 4 de 22 solicitudes generan aviso a un técnico.',
+    subFields: [{ id: 'alternative', legacyKey: 'alt', title: 'Cómo se manifiesta', value: 'Los clientes cancelan casi de inmediato (9 de 10 en menos de 10 min) o esperan hasta rendirse: las estancadas llevan 29 d 9 h abiertas en promedio.' }],
   },
   segments: {
     legacyKey: 'cus',
-    content: 'Pequeñas y medianas empresas que necesitan ordenar su planeación estratégica.',
-    subFields: [{ id: 'early-adopters', legacyKey: 'ea', title: 'Adoptantes tempranos', value: 'Equipos de dirección con objetivos de crecimiento definidos.' }],
+    content: 'Clientes que piden servicios técnicos (16 reales, 22 solicitudes, sobre todo en San José y Cartago) y técnicos independientes (87 registrados, 63 disponibles).',
+    subFields: [{ id: 'early-adopters', legacyKey: 'ea', title: 'Adoptantes tempranos', value: '4 de 16 clientes volvieron a pedir pese a no recibir respuesta; 68,2 % de las solicitudes eligió SINPE Móvil.' }],
   },
   value: {
     legacyKey: 'uvp',
-    content: 'Convierte la estrategia en un plan visible, medible y accionable para todo el equipo.',
-    subFields: [{ id: 'high-concept', legacyKey: 'hlc', title: 'Concepto de alto nivel', value: 'Un espacio de estrategia sencillo y colaborativo.' }],
+    content: 'Conecta clientes con técnicos disponibles y calcula con IA el precio del servicio en menos de un minuto (22 de 22 solicitudes).',
+    subFields: [{ id: 'high-concept', legacyKey: 'hlc', title: 'Concepto de alto nivel', value: 'Pedir un servicio, ver el precio de la IA y tener un técnico asignado en minutos (el único servicio completado se cerró en 1 h 43 min).' }],
   },
   solution: {
     legacyKey: 'sol',
-    content: 'Canvas colaborativo, seguimiento de indicadores y reportes ejecutivos.',
+    content: 'App que recibe la solicitud, calcula el precio con IA, avisa a los técnicos, gestiona oferta, asignación, llegada y pago. Falta guardar el precio y asegurar el aviso.',
     subFields: [],
   },
   channels: {
     legacyKey: 'can',
-    content: 'Venta consultiva, recomendaciones de clientes y contenido digital.',
+    content: 'App de HOMY para clientes y técnicos, con avisos de trabajo al técnico. El canal de captación de clientes aún no está medido: falta el costo de adquisición.',
     subFields: [],
   },
   revenue: {
     legacyKey: 'rev',
-    content: 'Suscripción mensual por equipo y servicios de acompañamiento estratégico.',
+    content: 'Comisión sobre cada servicio cobrado dentro de la app. La comisión real no se conoce: el informe usa 10, 20 y 30 % supuestos (en pagos de prueba, HOMY retuvo 29,8 %).',
     subFields: [],
   },
   costs: {
     legacyKey: 'cost',
-    content: 'Desarrollo de producto, infraestructura tecnológica y adquisición de clientes.',
+    content: 'El informe no trae costos de operación. Para cerrar el business case HOMY debe compartir su comisión real y su costo de adquisición de clientes.',
     subFields: [],
   },
   metrics: {
     legacyKey: 'met',
-    content: 'Activación, retención mensual, conversión y crecimiento de ingresos.',
+    content: 'Conversión, solicitudes con aviso, precio guardado, tiempo hasta tener técnico y plata cerrada, medidos cada semana. Meta propuesta: 80 % con técnico en 30 minutos.',
     subFields: [],
   },
   advantage: {
     legacyKey: 'unf',
-    content: 'Metodología propia combinada con acompañamiento práctico y datos de negocio.',
+    content: 'Oferta de técnicos ya reclutada (63 disponibles, al menos 2 por solicitud en cada provincia con demanda), que leen el 90 % de los avisos, y precios de IA estables.',
     subFields: [],
   },
+};
+
+const HOMY_DEFAULTS = {
+  empresa: 'HOMY',
+  fecha: '15/12/2026',
+  version: 'v1',
+  fv0: '93,5 %',
+  ft0: 'de la plata pedida se perdió: ₡516.430 de ₡552.070 (Informe Dashboard HOMY, 15/12/2026)',
+  fv1: '351 d 19 h',
+  ft1: 'de espera acumulada de clientes en 14 solicitudes con tiempo medible (Informe Dashboard HOMY)',
+  fv2: '0 de 22',
+  ft2: 'solicitudes con el monto cotizado guardado; solo 4 generaron aviso a un técnico (Informe Dashboard HOMY)',
 };
 
 const CANVAS_SEED = INITIAL_CANVAS.map((block) => ({
@@ -378,10 +413,12 @@ function loadLegacyData() {
   try {
     const saved = localStorage.getItem(STORAGE_KEYS.legacy);
     const parsed = saved ? JSON.parse(saved) : {};
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? { ...HOMY_DEFAULTS, ...parsed }
+      : { ...HOMY_DEFAULTS };
   } catch (error) {
-    console.error('No se pudieron leer los datos previos de TurnoFácil.', error);
-    return {};
+    console.error('No se pudieron leer los datos de negocio guardados.', error);
+    return { ...HOMY_DEFAULTS };
   }
 }
 
@@ -1526,11 +1563,11 @@ function App() {
       tables: block.tables.map((table) => ({ ...table, headers: [...table.headers], rows: table.rows.map((row) => [...row]) })),
       subFields: block.subFields.map((field) => ({ ...field })),
     })));
-    setLegacyData({});
+    setLegacyData({ ...HOMY_DEFAULTS });
     setExpandedId(null);
     setEditing(false);
     setConfirmReset(false);
-    setNotice('Se restauraron los datos de prueba. La contraseña no cambió.');
+    setNotice('Se restauraron los datos del informe de HOMY. La contraseña no cambió.');
   }
 
   const expandedBlock = canvas.find((block) => block.id === expandedId);
