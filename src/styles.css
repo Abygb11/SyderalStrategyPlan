@@ -51,7 +51,7 @@ select:focus-visible {
 }
 
 .app-shell.sidebar-compact {
-  --sidebar-width: 74px;
+  --sidebar-width: 124px;
 }
 
 .app-shell.sidebar-hidden {
@@ -2527,4 +2527,13 @@ select:focus-visible {
     padding-left: 4px;
     font-size: 13px;
   }
+}
+
+.sidebar-compact .sidebar-brand {
+  gap: 6px;
+  padding: 0;
+}
+
+.sidebar-compact .sidebar-controls {
+  margin-left: 0;
 }

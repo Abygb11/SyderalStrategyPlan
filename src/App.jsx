@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { jsPDF } from 'jspdf';
+import { descargarInforme } from './informePdf.js';
 import { SEED, guardarEnRaiz } from './persist.js';
 import {
   BarChart3,
@@ -1046,86 +1046,6 @@ function PasswordDialog({ currentPassword, onClose, onSave }) {
   );
 }
 
-function downloadCanvasPdf(canvas, legacyData) {
-  const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
-  const date = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long' }).format(new Date());
-  const left = 18;
-  const right = 192;
-  let y = 22;
-
-  function ensureSpace(height = 10) {
-    if (y + height > 278) {
-      pdf.addPage();
-      y = 20;
-    }
-  }
-
-  function addText(text, options = {}) {
-    const { size = 10, color = [77, 87, 105], bold = false, indent = 0 } = options;
-    pdf.setFont('helvetica', bold ? 'bold' : 'normal');
-    pdf.setFontSize(size);
-    pdf.setTextColor(...color);
-    const lines = pdf.splitTextToSize(String(text || '—'), right - left - indent);
-    ensureSpace(lines.length * size * 0.48 + 2);
-    pdf.text(lines, left + indent, y);
-    y += lines.length * size * 0.48 + 2;
-  }
-
-  pdf.setFillColor(29, 38, 58);
-  pdf.rect(0, 0, 210, 49, 'F');
-  pdf.setFont('helvetica', 'bold');
-  pdf.setFontSize(9);
-  pdf.setTextColor(175, 186, 212);
-  pdf.text('SYDERAL TECHNOLOGIES  /  ESTRATEGIA', left, 16);
-  pdf.setFontSize(23);
-  pdf.setTextColor(255, 255, 255);
-  pdf.text('Lean Canvas', left, 29);
-  pdf.setFont('helvetica', 'normal');
-  pdf.setFontSize(10);
-  pdf.setTextColor(203, 211, 228);
-  pdf.text(`Reporte ejecutivo · ${date}`, left, 39);
-  y = 60;
-
-  canvas.forEach((block, index) => {
-    ensureSpace(22);
-    if (index > 0) {
-      pdf.setDrawColor(225, 229, 237);
-      pdf.line(left, y - 4, right, y - 4);
-    }
-    addText(block.title, { size: 15, bold: true, color: [29, 38, 58] });
-    addText(block.description, { size: 9, color: [107, 116, 134] });
-    addText(block.content);
-    block.subFields.forEach((field) => addText(`${field.title}: ${field.value}`, { indent: 3 }));
-    if (block.metrics.length) {
-      addText('MÉTRICAS', { size: 8, bold: true, color: [89, 98, 221] });
-      block.metrics.forEach((metric) => addText(`${metric.title}: ${metric.value} (${metric.trend})`, { indent: 3 }));
-    }
-    if (block.charts.length) {
-      addText('GRÁFICOS', { size: 8, bold: true, color: [89, 98, 221] });
-      block.charts.forEach((chart) => addText(`${chart.title} · ${chart.type === 'bar' ? 'Barras' : 'Línea'}: ${chart.labels.map((label, i) => `${label} ${chart.values[i] ?? ''}`).join(' | ')}`, { indent: 3 }));
-    }
-    if (block.tables.length) {
-      addText('TABLAS', { size: 8, bold: true, color: [89, 98, 221] });
-      block.tables.forEach((table) => {
-        addText(table.title, { bold: true, indent: 3 });
-        table.rows.forEach((row) => addText(row.join('  |  '), { indent: 6 }));
-      });
-    }
-    y += 3;
-  });
-
-  const pageCount = pdf.getNumberOfPages();
-  for (let page = 1; page <= pageCount; page += 1) {
-    pdf.setPage(page);
-    pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(8);
-    pdf.setTextColor(135, 143, 159);
-    pdf.text(`Syderal Technologies · ${date}`, left, 288);
-    pdf.text(`${page} / ${pageCount}`, right, 288, { align: 'right' });
-  }
-  pdf.save(`lean-canvas-${new Date().toISOString().slice(0, 10)}.pdf`);
-}
-
 function formatCurrency(value) {
   return new Intl.NumberFormat('es-CR', {
     style: 'currency',
@@ -1599,9 +1519,13 @@ function App() {
             <div className="brand-mark"><BarChart3 size={20} /></div>
             {sidebar === 'full' && <span>SYDERAL <small>STRATEGY</small></span>}
             <div className="sidebar-controls">
-              {sidebar === 'full' && (
+              {sidebar === 'full' ? (
                 <button className="sidebar-control" onClick={() => setSidebar('compact')} aria-label="Hacer pequeña la barra lateral" title="Hacer pequeña">
                   <ChevronLeft size={17} />
+                </button>
+              ) : (
+                <button className="sidebar-control" onClick={() => setSidebar('full')} aria-label="Hacer grande la barra lateral" title="Hacer grande">
+                  <ChevronRight size={17} />
                 </button>
               )}
               <button className="sidebar-control" onClick={() => setSidebar('hidden')} aria-label="Ocultar barra lateral" title="Ocultar barra lateral">
@@ -1638,11 +1562,6 @@ function App() {
           <PanelLeftOpen size={19} />
         </button>
       )}
-      {sidebar === 'compact' && (
-        <button className="compact-expand" onClick={() => setSidebar('full')} aria-label="Expandir barra lateral" title="Expandir barra lateral">
-          <PanelLeftOpen size={17} />
-        </button>
-      )}
 
       <main className="workspace">
         <header className="topbar">
@@ -1658,7 +1577,7 @@ function App() {
               </button>
             )}
             {activePage === 'canvas' && (
-              <button className="pdf-button" onClick={() => downloadCanvasPdf(canvas)}>
+              <button className="pdf-button" onClick={() => descargarInforme({ canvas, data: legacyData, helpers: { numericValue, formatCurrency, runScenario } })}>
                 <Download size={16} /> <span>Descargar PDF</span>
               </button>
             )}
