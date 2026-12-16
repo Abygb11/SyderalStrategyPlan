@@ -2,7 +2,7 @@
 
 :root {
   font-family: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #20283a;
+  color: #000000;
   background: #f5f6f9;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -87,7 +87,7 @@ select:focus-visible {
   padding: 0 5px;
   color: #fff;
   font-family: Manrope, sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.1em;
   white-space: nowrap;
@@ -98,7 +98,7 @@ select:focus-visible {
   margin-top: 2px;
   color: #9da9c5;
   font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.19em;
 }
@@ -143,7 +143,7 @@ select:focus-visible {
 .sidebar-section-label {
   margin: 42px 8px 11px;
   color: #7f8ba6;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.13em;
   white-space: nowrap;
@@ -160,7 +160,7 @@ select:focus-visible {
   border-radius: 9px;
   background: transparent;
   color: #aeb8ce;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   text-align: left;
   white-space: nowrap;
@@ -220,7 +220,7 @@ select:focus-visible {
   align-items: center;
   gap: 9px;
   color: #9098a8;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .breadcrumb strong {
@@ -239,8 +239,8 @@ select:focus-visible {
   align-items: center;
   gap: 7px;
   margin-right: 6px;
-  color: #7d8799;
-  font-size: 10px;
+  color: #1f2937;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -266,7 +266,7 @@ select:focus-visible {
   border-radius: 8px;
   background: #fff;
   color: #49536a;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
   transition: 150ms ease;
@@ -335,8 +335,8 @@ select:focus-visible {
 
 .page-eyebrow,
 .section-kicker {
-  color: #727d92;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -345,7 +345,7 @@ select:focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #7d8799;
+  color: #1f2937;
 }
 
 .live-dot {
@@ -375,7 +375,7 @@ select:focus-visible {
 .page-heading-copy > p {
   margin: 0;
   color: #7d8698;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .heading-date {
@@ -387,14 +387,14 @@ select:focus-visible {
 
 .heading-date span {
   color: #9aa2b1;
-  font-size: 8px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.11em;
 }
 
 .heading-date strong {
   color: #4f596e;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -425,12 +425,12 @@ select:focus-visible {
 
 .canvas-toolbar > div:first-child strong {
   color: #2e374b;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .canvas-toolbar > div:first-child span {
   color: #929aaa;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .canvas-hint {
@@ -439,7 +439,7 @@ select:focus-visible {
   gap: 7px;
   margin-left: auto;
   color: #939bad;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .canvas-hint svg {
@@ -463,7 +463,7 @@ select:focus-visible {
   border: 1px solid #dce4fb;
   background: #f3f6ff;
   color: #4e5e9d;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .notice button {
@@ -541,7 +541,7 @@ select:focus-visible {
 
 .tile-number {
   color: #a4aabb;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -585,7 +585,7 @@ select:focus-visible {
 .tile-answer {
   margin: 0;
   color: #81899a;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -607,14 +607,14 @@ select:focus-visible {
 .tile-prompt {
   margin-bottom: 5px !important;
   color: #98a0ae !important;
-  font-size: 9px !important;
+  font-size: 13px !important;
 }
 
 .tile-answer {
   display: -webkit-box;
   overflow: hidden;
   color: #525d73 !important;
-  font-size: 11px !important;
+  font-size: 13px !important;
   font-weight: 500;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 5;
@@ -624,7 +624,7 @@ select:focus-visible {
   min-height: 67px;
   flex: 1;
   color: #525d73;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -635,7 +635,7 @@ select:focus-visible {
   margin-top: auto;
   padding-top: 15px;
   color: #929aab;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .tile-footer > span:first-child,
@@ -709,12 +709,12 @@ select:focus-visible {
 }
 
 .new-tile strong {
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .new-tile small {
   color: #99a1b1;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .canvas-footer {
@@ -723,7 +723,7 @@ select:focus-visible {
   gap: 20px;
   padding: 16px 2px 0;
   color: #9aa1af;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .canvas-footer > span:first-child {
@@ -812,7 +812,7 @@ select:focus-visible {
   border-radius: 0 7px 7px 0;
   background: #fff;
   color: #4a556c;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
   white-space: pre-wrap;
 }
@@ -825,8 +825,8 @@ select:focus-visible {
   border: 1px solid #e0e4ee;
   border-radius: 6px;
   background: #fff;
-  color: #465168;
-  font-size: 10px;
+  color: #000000;
+  font-size: 13px;
   line-height: 1.6;
   resize: vertical;
 }
@@ -859,12 +859,12 @@ select:focus-visible {
 
 .subfield-heading strong {
   color: #657087;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .subfield-heading .inline-input {
   padding: 5px 6px;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -874,8 +874,8 @@ select:focus-visible {
 }
 
 .subfield-card p {
-  color: #727d92;
-  font-size: 10px;
+  color: #1f2937;
+  font-size: 13px;
   line-height: 1.6;
   white-space: pre-wrap;
 }
@@ -933,7 +933,7 @@ select:focus-visible {
   max-width: 600px;
   margin: 0;
   color: #b7bfd1;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -959,7 +959,7 @@ select:focus-visible {
   border-radius: 5px;
   background: #28344b;
   color: #d7dced;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.5;
   resize: vertical;
 }
@@ -1018,7 +1018,7 @@ select:focus-visible {
 .secondary-button {
   min-height: 31px;
   padding: 0 10px;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .metric-grid {
@@ -1043,11 +1043,11 @@ select:focus-visible {
 
 .metric-label {
   color: #8891a2;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .metric-card > strong {
-  color: #263147;
+  color: #000000;
   font-family: Manrope, 'DM Sans', sans-serif;
   font-size: 22px;
   font-weight: 700;
@@ -1059,7 +1059,7 @@ select:focus-visible {
   align-items: center;
   gap: 3px;
   color: #37a27c;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1094,12 +1094,12 @@ select:focus-visible {
   padding: 4px 5px;
   border: 1px solid #e0e4ee;
   border-radius: 4px;
-  color: #687389;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
 }
 
 .metric-value-input {
-  color: #263147;
+  color: #000000;
   font-family: Manrope, sans-serif;
   font-size: 19px;
   font-weight: 700;
@@ -1134,8 +1134,8 @@ select:focus-visible {
 
 .data-card-heading h3 {
   margin: 0;
-  color: #455066;
-  font-size: 10px;
+  color: #000000;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -1144,8 +1144,8 @@ select:focus-visible {
   padding: 5px 6px;
   border: 1px solid #e0e4ee;
   border-radius: 5px;
-  color: #455066;
-  font-size: 10px;
+  color: #000000;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1163,7 +1163,7 @@ select:focus-visible {
 .chart-plot text {
   fill: #929bad;
   font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
+  font-size: 13px;
 }
 
 .chart-axis {
@@ -1181,8 +1181,8 @@ select:focus-visible {
 .password-dialog > label {
   display: grid;
   gap: 5px;
-  color: #727d92;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1195,8 +1195,8 @@ select:focus-visible {
   border: 1px solid #e0e4ec;
   border-radius: 6px;
   background: #fff;
-  color: #465168;
-  font-size: 10px;
+  color: #000000;
+  font-size: 13px;
 }
 
 .table-scroll {
@@ -1214,15 +1214,15 @@ select:focus-visible {
   padding: 8px 7px;
   border-bottom: 1px solid #e9ebf1;
   color: #8c95a6;
-  font-size: 8px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .table-card td {
   padding: 9px 7px;
   border-bottom: 1px solid #eff0f4;
-  color: #59647a;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
 }
 
 .table-card tbody tr:last-child td {
@@ -1237,13 +1237,13 @@ select:focus-visible {
   border: 1px solid #e4e7ef;
   border-radius: 4px;
   background: #fff;
-  color: #59647a;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
 }
 
 .table-card th input {
   min-width: 70px;
-  font-size: 8px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1283,7 +1283,7 @@ select:focus-visible {
   border: 0;
   background: transparent;
   color: #6976cf;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1294,7 +1294,7 @@ select:focus-visible {
 .empty-note {
   margin: 5px 0;
   color: #929bad;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .settings-backdrop {
@@ -1339,8 +1339,8 @@ select:focus-visible {
 
 .password-dialog > p {
   margin: 0 0 20px;
-  color: #818a9b;
-  font-size: 10px;
+  color: #1f2937;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -1350,7 +1350,7 @@ select:focus-visible {
 
 .password-dialog input {
   min-height: 38px;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .primary-button {
@@ -1358,7 +1358,7 @@ select:focus-visible {
   border-color: #293650;
   background: #293650;
   color: #fff;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .password-dialog > .primary-button {
@@ -1369,7 +1369,7 @@ select:focus-visible {
 .form-error {
   margin: 4px 0 12px !important;
   color: #bd4d46 !important;
-  font-size: 10px !important;
+  font-size: 13px !important;
 }
 
 .summary-page,
@@ -1403,8 +1403,8 @@ select:focus-visible {
 }
 
 .summary-field > span {
-  color: #59647a;
-  font-size: 10px;
+  color: #1f2937;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1418,7 +1418,7 @@ select:focus-visible {
   border-radius: 6px;
   background: #fff;
   color: #435069;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .summary-field-pair {
@@ -1433,14 +1433,14 @@ select:focus-visible {
 
 .summary-value-proposition > span {
   color: #667187;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .summary-value-proposition p {
   margin-top: 5px;
   color: #4d5870;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -1464,8 +1464,8 @@ select:focus-visible {
 .summary-progress p,
 .summary-panel header p {
   margin-top: 4px;
-  color: #8790a0;
-  font-size: 10px;
+  color: #1f2937;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -1517,7 +1517,7 @@ select:focus-visible {
 .summary-kpis article > span,
 .simulation-kpis article > span {
   color: #778196;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .summary-kpis article strong,
@@ -1531,7 +1531,7 @@ select:focus-visible {
 
 .summary-kpis article small {
   color: #9aa2b0;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .summary-note {
@@ -1539,8 +1539,8 @@ select:focus-visible {
   align-items: center;
   gap: 8px;
   margin: 10px 0 16px;
-  color: #8790a0;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
 }
 
 .summary-note span {
@@ -1618,8 +1618,8 @@ select:focus-visible {
   border: 1px solid #e8eaf0;
   border-radius: 5px;
   background: #fff;
-  color: #5a6579;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
 }
 
 .cost-editor-row > label {
@@ -1632,8 +1632,8 @@ select:focus-visible {
   padding: 0 21px 0 6px;
   border: 1px solid #e8eaf0;
   border-radius: 5px;
-  color: #5a6579;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
   text-align: right;
 }
 
@@ -1643,7 +1643,7 @@ select:focus-visible {
   right: 7px;
   transform: translateY(-50%);
   color: #8e97a7;
-  font-size: 9px;
+  font-size: 13px;
   pointer-events: none;
 }
 
@@ -1654,8 +1654,8 @@ select:focus-visible {
   margin-top: 12px;
   padding-top: 11px;
   border-top: 1px solid #edf0f4;
-  color: #7b8598;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
 }
 
 .status-good {
@@ -1684,12 +1684,12 @@ select:focus-visible {
 
 .market-row-heading strong {
   color: #4f5b72;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .market-row-heading span {
   color: #7783cc;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1701,7 +1701,7 @@ select:focus-visible {
 
 .market-inputs input {
   min-height: 31px;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .market-bar {
@@ -1759,8 +1759,8 @@ select:focus-visible {
 }
 
 .simulation-field > span {
-  color: #59647a;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1774,8 +1774,8 @@ select:focus-visible {
   padding: 0 30px 0 9px;
   border: 1px solid #e0e4ec;
   border-radius: 6px;
-  color: #465168;
-  font-size: 10px;
+  color: #000000;
+  font-size: 13px;
 }
 
 .simulation-input-wrap:has(i:first-child:last-child) input {
@@ -1788,8 +1788,8 @@ select:focus-visible {
   top: 50%;
   right: 9px;
   transform: translateY(-50%);
-  color: #7b8598;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
   font-style: normal;
   pointer-events: none;
 }
@@ -1815,8 +1815,8 @@ select:focus-visible {
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #687389;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1849,8 +1849,8 @@ select:focus-visible {
   flex-wrap: wrap;
   gap: 8px 18px;
   margin-bottom: 11px;
-  color: #59647a;
-  font-size: 9px;
+  color: #1f2937;
+  font-size: 13px;
 }
 
 .chart-legend span {
@@ -1892,7 +1892,7 @@ select:focus-visible {
 .simulation-chart text {
   fill: #7c8698;
   font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .sim-chart-grid {
@@ -1930,14 +1930,14 @@ select:focus-visible {
 .simulation-disclaimer {
   margin: 9px 0 0;
   color: #7f899a;
-  font-size: 9px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
 .timeline-table {
   display: grid;
   grid-template-columns: 0.85fr 0.8fr 1fr 1fr;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .timeline-header,
@@ -1948,8 +1948,8 @@ select:focus-visible {
 .timeline-header > span {
   padding: 0 7px 9px;
   border-bottom: 1px solid #e9ebf0;
-  color: #818a9b;
-  font-size: 8px;
+  color: #1f2937;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1957,7 +1957,7 @@ select:focus-visible {
   padding: 10px 7px;
   border-bottom: 1px solid #eff0f4;
   color: #566178;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .timeline-row:last-child > * {
@@ -2026,7 +2026,7 @@ select:focus-visible {
 
 .login-card .section-kicker {
   color: #6672c9;
-  font-size: 8px;
+  font-size: 13px;
 }
 
 .login-card h1 {
@@ -2041,15 +2041,15 @@ select:focus-visible {
 .login-card > p {
   margin: 0 0 25px;
   color: #828b9c;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
 .login-label {
   display: block;
   margin-bottom: 7px;
-  color: #465168;
-  font-size: 10px;
+  color: #000000;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -2077,7 +2077,7 @@ select:focus-visible {
   outline: 0;
   background: transparent;
   color: #38435a;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .password-field input:focus-visible {
@@ -2114,14 +2114,14 @@ select:focus-visible {
   gap: 6px;
   margin-top: 24px;
   color: #99a1ae;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .login-copyright {
   position: absolute;
   bottom: 22px;
   color: #8e9ab4;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 @keyframes tile-in {
@@ -2255,7 +2255,7 @@ select:focus-visible {
 
   .breadcrumb {
     min-width: 0;
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .breadcrumb > span,
@@ -2319,7 +2319,7 @@ select:focus-visible {
   .canvas-hint {
     width: 100%;
     margin: 0;
-    font-size: 9px;
+    font-size: 13px;
   }
 
   .add-block-button {
@@ -2365,12 +2365,12 @@ select:focus-visible {
 
   .canvas-tile h2,
   .tile-title-input {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .canvas-tile > p,
   .tile-description-input {
-    font-size: 9px;
+    font-size: 13px;
   }
 
   .tile-open-label {
@@ -2478,7 +2478,7 @@ select:focus-visible {
   }
 
   .canvas-toolbar > div:first-child span {
-    font-size: 9px;
+    font-size: 13px;
   }
 
   .heading-divider {
@@ -2525,6 +2525,6 @@ select:focus-visible {
   .timeline-row > * {
     padding-right: 4px;
     padding-left: 4px;
-    font-size: 8px;
+    font-size: 13px;
   }
 }

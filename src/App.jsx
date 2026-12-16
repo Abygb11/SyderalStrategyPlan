@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { jsPDF } from 'jspdf';
+import { SEED, guardarEnRaiz } from './persist.js';
 import {
   BarChart3,
   Check,
@@ -28,20 +29,21 @@ const INITIAL_PASSWORD = 'Syderal!PlanEstrategia';
 const STORAGE_KEYS = {
   canvas: 'syderal-lean-canvas-homy',
   password: 'syderal-access-password',
-  legacy: 'syderal-homy-datos:v1',
+  legacy: 'syderal-homy-datos:v2',
+  savedAt: 'syderal-guardado-en',
 };
 const SIM_DEFAULTS = {
-  a_c0: 50,
-  a_arpa: 50,
+  a_c0: 16, // clientes reales del informe
+  a_arpa: 6900, // ₡34.504 pedidos por cliente × 20 % de comisión supuesta
   a_mg: 70,
-  a_ch: 5,
-  a_nw: 10,
-  a_cac: 45,
-  a_fx: 2000,
-  sal: 1500,
-  ev: 15,
+  a_ch: 18.8, // 3 de 16 clientes cancelaron y no volvieron
+  a_nw: 16,
+  a_cac: 5000,
+  a_fx: 300000,
+  sal: 450000,
+  ev: 4,
   es: 1.5,
-  ed: 3,
+  ed: 1500,
 };
 
 const INITIAL_CANVAS = [
@@ -400,6 +402,18 @@ const HOMY_DEFAULTS = {
   ft2: 'solicitudes con el monto cotizado guardado; solo 4 generaron aviso a un técnico (Informe Dashboard HOMY)',
 };
 
+Object.assign(HOMY_DEFAULTS, Object.fromEntries(Object.entries(SIM_DEFAULTS).map(([key, value]) => [key, String(value)])), {
+  cn0: 'Desarrollo y tecnología', cp0: '40',
+  cn1: 'Técnicos y soporte', cp1: '20',
+  cn2: 'Marketing', cp2: '15',
+  cn3: 'Operación', cp3: '15',
+  cn4: 'Pagos y comisiones', cp4: '10',
+  m_tam: '1700000', md_tam: 'Hogares de Costa Rica (dato de prueba)',
+  m_sam: '650000', md_sam: 'Hogares de la Gran Área Metropolitana (dato de prueba)',
+  m_som: '5000', md_som: 'Hogares a captar a corto plazo (dato de prueba)',
+  n: '2', role: 'sales',
+});
+
 const CANVAS_SEED = INITIAL_CANVAS.map((block) => ({
   ...block,
   ...CANVAS_CONTENT[block.id],
@@ -409,9 +423,13 @@ function createId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+function seedIsNewer() {
+  return Boolean(SEED.guardadoEn) && SEED.guardadoEn > (Number(localStorage.getItem(STORAGE_KEYS.savedAt)) || 0);
+}
+
 function loadLegacyData() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEYS.legacy);
+    const saved = seedIsNewer() && SEED.datos ? JSON.stringify(SEED.datos) : localStorage.getItem(STORAGE_KEYS.legacy);
     const parsed = saved ? JSON.parse(saved) : {};
     return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
       ? { ...HOMY_DEFAULTS, ...parsed }
@@ -423,7 +441,7 @@ function loadLegacyData() {
 }
 
 function loadCanvas() {
-  const saved = localStorage.getItem(STORAGE_KEYS.canvas);
+  const saved = seedIsNewer() && SEED.canvas ? JSON.stringify(SEED.canvas) : localStorage.getItem(STORAGE_KEYS.canvas);
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
@@ -1028,7 +1046,7 @@ function PasswordDialog({ currentPassword, onClose, onSave }) {
   );
 }
 
-function downloadCanvasPdf(canvas) {
+function downloadCanvasPdf(canvas, legacyData) {
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
   const date = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long' }).format(new Date());
   const left = 18;
@@ -1109,9 +1127,9 @@ function downloadCanvasPdf(canvas) {
 }
 
 function formatCurrency(value) {
-  return new Intl.NumberFormat('es-MX', {
+  return new Intl.NumberFormat('es-CR', {
     style: 'currency',
-    currency: 'MXN',
+    currency: 'CRC',
     maximumFractionDigits: 0,
   }).format(Number.isFinite(value) ? value : 0);
 }
@@ -1196,7 +1214,7 @@ function SummaryPage({ canvas, data, onChange, onNavigate }) {
         <article><span>LTV : CAC</span><strong>{churn > 0 && cac > 0 ? `${((arpa * margin) / churn / cac).toFixed(1)}×` : '—'}</strong><small>Referencia habitual: 3 o más</small></article>
         <article><span>Recuperar el CAC</span><strong>{arpa * margin > 0 ? `${(cac / (arpa * margin)).toFixed(1)} meses` : '—'}</strong><small>Referencia habitual: menos de 12 meses</small></article>
       </section>
-      <div className="summary-note"><span>Datos de prueba</span> Los indicadores se calculan con los supuestos editables en Simulación.</div>
+      <div className="summary-note"><span>Datos de prueba</span> Basados en el informe de HOMY (16 clientes reales, 3 cancelaron y no volvieron, ₡34.504 pedidos por cliente). Comisión del 20 %, CAC, margen, sueldos, costos y mercado son supuestos a confirmar con HOMY; se editan en Simulación.</div>
 
       <div className="summary-two-column">
         <section className="summary-panel">
@@ -1325,7 +1343,7 @@ function SimulationPage({ data, onChange }) {
   const roleDetails = {
     sales: { title: 'Ventas', label: 'Clientes nuevos por mes, por persona', key: 'ev', suffix: '' },
     support: { title: 'Soporte', label: 'Reducción de la cancelación, por persona', key: 'es', suffix: ' pts' },
-    development: { title: 'Desarrollo', label: 'Aumento del ingreso por cliente, por persona', key: 'ed', suffix: ' $' },
+    development: { title: 'Desarrollo', label: 'Aumento del ingreso por cliente, por persona', key: 'ed', suffix: ' ₡' },
   }[role];
 
   function input(key, label, prefix = '', suffix = '') {
@@ -1379,7 +1397,7 @@ function SimulationPage({ data, onChange }) {
                 {Object.entries({ sales: 'Ventas', support: 'Soporte', development: 'Desarrollo' }).map(([key, label]) => <button key={key} className={role === key ? 'selected' : ''} aria-pressed={role === key} onClick={() => onChange('role', key)}>{label}</button>)}
               </div>
             </div>
-            {input('sal', 'Costo mensual por persona', '$')}
+            {input('sal', 'Costo mensual por persona', '₡')}
             {input(roleDetails.key, roleDetails.label, '', roleDetails.suffix)}
           </section>
 
@@ -1387,12 +1405,12 @@ function SimulationPage({ data, onChange }) {
             <header><h2>Supuestos del negocio</h2><p>Reemplázalos con tus datos.</p></header>
             <div className="simulation-assumptions">
               {input('a_c0', 'Clientes iniciales')}
-              {input('a_arpa', 'Ingreso mensual por cliente', '$')}
+              {input('a_arpa', 'Ingreso mensual por cliente', '₡')}
               {input('a_mg', 'Margen bruto', '', '%')}
               {input('a_ch', 'Cancelación mensual', '', '%')}
               {input('a_nw', 'Clientes nuevos por mes (sin contratar)')}
-              {input('a_cac', 'Costo por cliente nuevo (CAC)', '$')}
-              {input('a_fx', 'Costos fijos mensuales', '$')}
+              {input('a_cac', 'Costo por cliente nuevo (CAC)', '₡')}
+              {input('a_fx', 'Costos fijos mensuales', '₡')}
             </div>
           </section>
         </div>
@@ -1469,7 +1487,6 @@ function App() {
     return ['resumen', 'canvas', 'simulacion'].includes(page) ? page : 'resumen';
   });
   const [notice, setNotice] = useState('');
-  const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
     try {
@@ -1488,6 +1505,15 @@ function App() {
       setNotice('No se pudieron guardar los datos de negocio en este navegador.');
     }
   }, [legacyData]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.savedAt, String(Date.now()));
+    } catch (error) {
+      console.error('No se pudo registrar la fecha de guardado.', error);
+    }
+    guardarEnRaiz(canvas, legacyData);
+  }, [canvas, legacyData]);
 
   useEffect(() => {
     try {
@@ -1555,21 +1581,6 @@ function App() {
     setExpandedId(newBlock.id);
   }
 
-  function resetAllData() {
-    setCanvas(CANVAS_SEED.map((block) => ({
-      ...block,
-      metrics: block.metrics.map((metric) => ({ ...metric })),
-      charts: block.charts.map((chart) => ({ ...chart, labels: [...chart.labels], values: [...chart.values] })),
-      tables: block.tables.map((table) => ({ ...table, headers: [...table.headers], rows: table.rows.map((row) => [...row]) })),
-      subFields: block.subFields.map((field) => ({ ...field })),
-    })));
-    setLegacyData({ ...HOMY_DEFAULTS });
-    setExpandedId(null);
-    setEditing(false);
-    setConfirmReset(false);
-    setNotice('Se restauraron los datos del informe de HOMY. La contraseña no cambió.');
-  }
-
   const expandedBlock = canvas.find((block) => block.id === expandedId);
 
   if (!authenticated) {
@@ -1614,16 +1625,6 @@ function App() {
             </button>
           </nav>
           <div className="sidebar-bottom">
-            {sidebar === 'full' && (
-              <button
-                className="nav-item reset-item"
-                onClick={() => confirmReset ? resetAllData() : setConfirmReset(true)}
-                title="Restablecer datos de prueba"
-              >
-                {confirmReset ? <Check size={17} /> : <Trash2 size={17} />}
-                <span>{confirmReset ? 'Confirmar restablecer' : 'Restablecer datos'}</span>
-              </button>
-            )}
             <button className="nav-item logout-item" onClick={() => { setAuthenticated(false); setExpandedId(null); }} title="Cerrar sesión">
               <LogOut size={18} />
               {sidebar === 'full' && <span>Cerrar sesión</span>}
