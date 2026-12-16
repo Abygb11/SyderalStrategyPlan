@@ -190,24 +190,6 @@ select:focus-visible {
   margin-top: auto;
 }
 
-.sidebar-help {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin: 0 3px 12px;
-  padding: 12px 8px;
-  border-top: 1px solid #313a4e;
-  color: #8793ab;
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.sidebar-compact .sidebar-help {
-  justify-content: center;
-  padding-right: 0;
-  padding-left: 0;
-}
-
 .logout-item {
   color: #929eb7;
 }
@@ -2227,8 +2209,7 @@ select:focus-visible {
   .sidebar-brand > span,
   .sidebar-brand .sidebar-controls,
   .sidebar-section-label,
-  .nav-item > span,
-  .sidebar-help > span {
+  .nav-item > span {
     display: none;
   }
 

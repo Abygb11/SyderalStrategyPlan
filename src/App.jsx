@@ -5,7 +5,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  CircleHelp,
   Download,
   Eye,
   EyeOff,
@@ -1578,10 +1577,6 @@ function App() {
             </button>
           </nav>
           <div className="sidebar-bottom">
-            <div className="sidebar-help">
-              <CircleHelp size={17} />
-              {sidebar === 'full' && <span>¿Necesitas ayuda?</span>}
-            </div>
             {sidebar === 'full' && (
               <button
                 className="nav-item reset-item"
