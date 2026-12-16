@@ -1422,7 +1422,7 @@ function App() {
   latestRef.current = { canvas, legacyData };
   const [activePage, setActivePage] = useState(() => {
     const page = window.location.hash.slice(1);
-    return ['resumen', 'canvas', 'simulacion'].includes(page) ? page : 'resumen';
+    return ['resumen', 'canvas', 'simulacion'].includes(page) ? page : 'canvas';
   });
   const [notice, setNotice] = useState('');
 
@@ -1547,7 +1547,7 @@ function App() {
   useEffect(() => {
     function syncPage() {
       const page = window.location.hash.slice(1);
-      setActivePage(['resumen', 'canvas', 'simulacion'].includes(page) ? page : 'resumen');
+      setActivePage(['resumen', 'canvas', 'simulacion'].includes(page) ? page : 'canvas');
     }
     window.addEventListener('hashchange', syncPage);
     return () => window.removeEventListener('hashchange', syncPage);

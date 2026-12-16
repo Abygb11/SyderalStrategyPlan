@@ -12,7 +12,7 @@ function leerJson(ruta) {
   try { return existsSync(ruta) ? JSON.parse(readFileSync(ruta, 'utf8')) : null; } catch { return null; }
 }
 
-// Solo en desarrollo (npm run dev): imita la función de Netlify /api/estado
+// Solo en desarrollo (npm run dev): imita la función de Vercel /api/estado
 // y guarda los cambios en src/data/estado.json, que se empaqueta en cada build.
 function apiLocal() {
   const almacen = {
