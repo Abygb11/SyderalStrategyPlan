@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
+  FileUp,
   Eye,
   EyeOff,
   FileText,
@@ -418,6 +419,89 @@ const CANVAS_SEED = INITIAL_CANVAS.map((block) => ({
 
 function createId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+const IMPORT_TOPICS = [
+  { id: 'problem', words: ['problema', 'dolor', 'reto', 'necesidad', 'dificultad'] },
+  { id: 'segments', words: ['cliente', 'segmento', 'usuario', 'mercado objetivo', 'hogar'] },
+  { id: 'value', words: ['propuesta de valor', 'beneficio', 'diferenciador', 'valor único'] },
+  { id: 'solution', words: ['solución', 'producto', 'servicio', 'funcionalidad'] },
+  { id: 'channels', words: ['canal', 'adquisición', 'marketing', 'distribución'] },
+  { id: 'revenue', words: ['ingreso', 'venta', 'precio', 'comisión', 'facturación'] },
+  { id: 'costs', words: ['costo', 'coste', 'gasto', 'inversión', 'presupuesto'] },
+  { id: 'metrics', words: ['métrica', 'indicador', 'kpi', 'conversión', 'estadística'] },
+  { id: 'advantage', words: ['ventaja', 'competencia', 'barrera', 'diferencial'] },
+];
+
+function prepareImport(text, currentCanvas, currentData) {
+  const lines = text.split(/\r?\n/).map((line) => line.replace(/\s+/g, ' ').trim()).filter((line) => line.length > 18);
+  const paragraphs = text.split(/\n+/).map((part) => part.replace(/\s+/g, ' ').trim()).filter((part) => part.length > 25);
+  const sections = IMPORT_TOPICS.map((topic) => {
+    const matches = paragraphs.map((paragraph) => ({
+      paragraph,
+      score: topic.words.reduce((score, word) => score + (paragraph.toLowerCase().includes(word) ? 1 : 0), 0),
+    })).filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+    return { ...topic, paragraphs: matches.map((entry) => entry.paragraph) };
+  });
+
+  const metricLines = lines.filter((line) => /\d/.test(line)).slice(0, 18);
+  const canvas = currentCanvas.map((block) => {
+    const section = sections.find((item) => item.id === block.id);
+    const paragraphsForBlock = section?.paragraphs || [];
+    if (!paragraphsForBlock.length) return block;
+    const sectionLines = paragraphsForBlock.flatMap((paragraph) => paragraph.split(/[.!?]\s+/)).filter((line) => /\d/.test(line));
+    const metrics = sectionLines.slice(0, 2).map((line) => {
+      const number = line.match(/\d[\d.,%]*/)?.[0] || '';
+      return { id: createId(), title: line.slice(0, 72), value: number, trend: 'Fuente importada' };
+    });
+    const numericFacts = sectionLines.slice(0, 6).map((line, index) => ({
+      label: line.replace(/\d[\d.,%]*/g, '').replace(/[:–-]+/g, ' ').trim().slice(0, 22) || `Dato ${index + 1}`,
+      value: Number((line.match(/\d[\d.,]*/)?.[0] || '0').replace(/,/g, '')) || 0,
+    })).filter((fact) => fact.value > 0);
+    const charts = numericFacts.length >= 2
+      ? [{ id: createId(), title: 'Cifras identificadas en el documento', type: 'bar', labels: numericFacts.map((fact) => fact.label), values: numericFacts.map((fact) => fact.value) }]
+      : block.charts;
+    return {
+      ...block,
+      content: paragraphsForBlock.join('\n\n'),
+      metrics: metrics.length ? metrics : block.metrics,
+      charts,
+    };
+  });
+
+  const data = { ...currentData };
+  const simulationMappings = [
+    ['a_c0', /(?:clientes iniciales|clientes actuales|clientes activos)\D{0,30}(\d[\d.,]*)/i],
+    ['a_arpa', /(?:ingreso mensual por cliente|arpa|ticket promedio)\D{0,30}(\d[\d.,]*)/i],
+    ['a_mg', /(?:margen bruto|margen)\D{0,20}(\d[\d.,]*)\s*%/i],
+    ['a_ch', /(?:cancelaci[oó]n|churn)\D{0,20}(\d[\d.,]*)\s*%/i],
+    ['a_cac', /(?:cac|costo de adquisici[oó]n)\D{0,30}(\d[\d.,]*)/i],
+    ['a_fx', /(?:costos fijos mensuales|gastos fijos mensuales)\D{0,30}(\d[\d.,]*)/i],
+    ['sal', /(?:sueldo mensual|salario mensual)\D{0,30}(\d[\d.,]*)/i],
+  ];
+  simulationMappings.forEach(([key, pattern]) => {
+    const match = text.match(pattern);
+    if (match) data[key] = match[1].replace(/,/g, '');
+  });
+  return { canvas, data, mappedSections: sections.filter((section) => section.paragraphs.length).length };
+}
+
+async function extractDocumentText(file) {
+  if (!file.name.toLowerCase().endsWith('.pdf')) return file.text();
+  const pdfjs = await import('pdfjs-dist');
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
+  const document = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+  const pages = await Promise.all(Array.from({ length: document.numPages }, async (_, index) => {
+    const page = await document.getPage(index + 1);
+    const content = await page.getTextContent();
+    const rows = new Map();
+    content.items.forEach((item) => {
+      const y = Math.round(item.transform?.[5] || 0);
+      rows.set(y, [...(rows.get(y) || []), item.str]);
+    });
+    return [...rows.entries()].sort((a, b) => b[0] - a[0]).map(([, items]) => items.join(' ')).join('\n');
+  }));
+  return pages.join('\n');
 }
 
 function seedIsNewer() {
@@ -1425,6 +1509,53 @@ function App() {
     return ['resumen', 'canvas', 'simulacion'].includes(page) ? page : 'canvas';
   });
   const [notice, setNotice] = useState('');
+  const [importDialog, setImportDialog] = useState(false);
+  const [importText, setImportText] = useState('');
+  const [importProposal, setImportProposal] = useState(null);
+  const [importBusy, setImportBusy] = useState(false);
+  const [importMessage, setImportMessage] = useState('');
+
+  async function readImportFile(file) {
+    if (!file) return;
+    setImportBusy(true);
+    setImportProposal(null);
+    try {
+      const text = await extractDocumentText(file);
+      if (!text.trim()) throw new Error('No se encontró texto. Si el PDF es un escaneo, pega aquí el texto reconocido por OCR.');
+      setImportText(text);
+      const proposal = prepareImport(text, canvas, legacyData);
+      setImportProposal(proposal);
+      setImportMessage(proposal.mappedSections
+        ? `Texto leído. Se encontraron coincidencias para ${proposal.mappedSections} secciones.`
+        : 'Texto leído, pero no se reconocieron temas del Lean Canvas. Prueba incluir subtítulos como problema, clientes, solución, ingresos o costos.');
+    } catch (error) {
+      setNotice(error.message || 'No se pudo leer el documento.');
+    } finally {
+      setImportBusy(false);
+    }
+  }
+
+  function preparePastedText() {
+    try {
+      const proposal = prepareImport(importText, canvas, legacyData);
+      setImportProposal(proposal);
+      setImportMessage(proposal.mappedSections
+        ? `Análisis terminado: ${proposal.mappedSections} secciones con contenido detectado.`
+        : 'Análisis terminado, pero no se reconocieron temas. Añade subtítulos como problema, clientes, solución, ingresos o costos.');
+    } catch (error) {
+      setImportProposal(null);
+      setImportMessage(`No se pudo analizar el texto: ${error.message}`);
+    }
+  }
+
+  function applyImport() {
+    if (!importProposal) return;
+    setCanvas(importProposal.canvas);
+    setLegacyData(importProposal.data);
+    setImportDialog(false);
+    setImportProposal(null);
+    setNotice('Importación aplicada. Revisa los datos y ajusta las cifras antes de compartir el plan.');
+  }
 
   useEffect(() => {
     try {
@@ -1721,7 +1852,10 @@ function App() {
                   <span>{canvas.length} cuadros · respuestas y datos editables</span>
                 </div>
                 {editing && (
-                  <button className="secondary-button add-block-button" onClick={addBlock}><Plus size={16} /> Agregar cuadro</button>
+                  <>
+                    <button className="secondary-button" onClick={() => { setImportDialog(true); setImportProposal(null); setImportMessage(''); }}><FileUp size={16} /> Importar documento</button>
+                    <button className="secondary-button add-block-button" onClick={addBlock}><Plus size={16} /> Agregar cuadro</button>
+                  </>
                 )}
                 <div className="canvas-hint"><Maximize2 size={14} /> Amplía un cuadro para explorar sus datos</div>
               </div>
@@ -1838,6 +1972,31 @@ function App() {
           })}
           onUpdateTable={(tableId, nextTable) => updateTable(expandedBlock.id, tableId, nextTable)}
         />
+      )}
+      {importDialog && (
+        <div className="dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setImportDialog(false); }}>
+          <section className="import-dialog" role="dialog" aria-modal="true" aria-labelledby="import-title">
+            <header className="import-dialog-header">
+              <div><span className="section-kicker">ASISTENTE DE CONTENIDO</span><h2 id="import-title">Importar documento</h2><p>Extraemos el texto localmente y proponemos contenido para el Lean Canvas y la simulación.</p></div>
+              <button className="icon-button" onClick={() => setImportDialog(false)} aria-label="Cerrar"><X size={18} /></button>
+            </header>
+            <div className="import-dialog-content">
+              <label className="import-file-button"><FileUp size={17} /> {importBusy ? 'Leyendo documento…' : 'Seleccionar PDF o archivo de texto'}
+                <input type="file" accept=".pdf,.txt,.md,.csv,text/plain,text/markdown,text/csv" disabled={importBusy} onChange={(event) => readImportFile(event.target.files?.[0])} />
+              </label>
+              <span className="import-or">o pega el texto del informe</span>
+              <textarea className="import-textarea" value={importText} onChange={(event) => { setImportText(event.target.value); setImportProposal(null); setImportMessage(''); }} placeholder="Pega aquí el texto. Los PDF escaneados requieren OCR antes de importarlos." rows={9} />
+              <button type="button" className="secondary-button import-analyze-button" onClick={preparePastedText} disabled={!importText.trim()}>Analizar texto</button>
+              {importMessage && <p className="import-message" role="status">{importMessage}</p>}
+              {importProposal && <div className="import-preview" role="status">
+                <strong>Propuesta lista</strong>
+                <p>{importProposal.mappedSections} secciones con contenido detectado. Se generarán métricas y gráficas solo cuando el texto incluya cifras. Los campos de simulación solo cambian si se detectan etiquetas financieras reconocibles.</p>
+                <p>Al aplicar, se reemplazará el contenido de las secciones detectadas. Revisa cada cifra antes de usarla.</p>
+                <button className="edit-button is-editing" onClick={applyImport} disabled={!importProposal.mappedSections}><Check size={16} /> Aplicar propuesta</button>
+              </div>}
+            </div>
+          </section>
+        </div>
       )}
 
       {unlockDialog && (

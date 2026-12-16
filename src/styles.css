@@ -2558,3 +2558,54 @@ select:focus-visible {
 .simulation-page .choice-row button:disabled { cursor: default; }
 .simulation-page .choice-row button:disabled:not(.selected) { opacity: 0.55; }
 .primary-button:disabled { opacity: 0.7; cursor: wait; }
+
+.import-dialog {
+  width: min(100%, 680px);
+  max-height: min(90vh, 850px);
+  overflow: auto;
+  border: 1px solid #e4e7ee;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 80px rgb(21 30 53 / 22%);
+  animation: dialog-in 180ms ease both;
+}
+
+.import-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 25px 28px 20px;
+  border-bottom: 1px solid #eceef3;
+}
+
+.import-dialog-header h2 { margin: 5px 0; color: #29344a; font: 700 22px Manrope, sans-serif; }
+.import-dialog-header p { max-width: 540px; margin: 0; color: #717c91; line-height: 1.55; }
+.import-dialog-content { display: grid; gap: 13px; padding: 22px 28px 28px; }
+.import-file-button {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px dashed #aeb6d3;
+  border-radius: 8px;
+  color: #5968c0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.import-file-button input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.import-or { color: #818a9b; text-align: center; font-size: 13px; }
+.import-analyze-button { justify-self: start; min-height: 38px; cursor: pointer; }
+.import-analyze-button:disabled { cursor: not-allowed; opacity: .55; }
+.import-message { margin: -4px 0 0; color: #596780; font-size: 13px; line-height: 1.5; }
+.import-textarea { width: 100%; min-height: 170px; resize: vertical; padding: 11px; border: 1px solid #e0e4ec; border-radius: 7px; color: #3e4960; font: inherit; line-height: 1.55; }
+.import-preview { display: grid; gap: 8px; padding: 15px; border: 1px solid #dfe5f6; border-radius: 8px; background: #f8f9fd; }
+.import-preview strong { color: #34415a; }
+.import-preview p { margin: 0; color: #68748a; font-size: 13px; line-height: 1.55; }
+.import-preview .edit-button { justify-self: start; margin-top: 4px; }
+
+@media (max-width: 760px) {
+  .import-dialog-header { padding: 20px 18px 16px; }
+  .import-dialog-content { padding: 18px; }
+}
