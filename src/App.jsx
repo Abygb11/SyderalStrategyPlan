@@ -1338,12 +1338,18 @@ function runScenario(count, role, data) {
 }
 
 function SimulationPage({ data, editing, onChange }) {
-  const locked = !editing;
-  const count = Math.min(6, Math.max(1, Number.parseInt(data.n, 10) || 2));
-  const role = ['sales', 'support', 'development'].includes(data.role) ? data.role : 'sales';
-  const withHire = runScenario(count, role, data);
-  const withoutHire = runScenario(0, role, data);
-  const investment = count * numericValue(data, 'sal') * 12;
+  // La simulación debe poder explorarse en modo lectura sin desbloquear la
+  // edición del plan compartido. Sus supuestos se mantienen como borrador local.
+  const [scenarioData, setScenarioData] = useState(data);
+  function updateScenario(key, value) {
+    setScenarioData((current) => ({ ...current, [key]: value }));
+    if (editing) onChange(key, value);
+  }
+  const scenarioCount = Math.min(6, Math.max(1, Number.parseInt(scenarioData.n, 10) || 2));
+  const role = ['sales', 'support', 'development'].includes(scenarioData.role) ? scenarioData.role : 'sales';
+  const withHire = runScenario(scenarioCount, role, scenarioData);
+  const withoutHire = runScenario(0, role, scenarioData);
+  const investment = scenarioCount * numericValue(scenarioData, 'sal') * 12;
   const netGain = withHire[11].cumulative - withoutHire[11].cumulative;
   const roi = investment > 0 ? netGain / investment * 100 : 0;
   const breakeven = withHire.findIndex((month, index) => index > 0 && month.cumulative >= withoutHire[index].cumulative) + 1;
@@ -1368,7 +1374,7 @@ function SimulationPage({ data, editing, onChange }) {
         <span>{label}</span>
         <div className="simulation-input-wrap">
           {prefix && <i>{prefix}</i>}
-          <input type="number" min="0" step="any" value={data[key] ?? SIM_DEFAULTS[key] ?? ''} disabled={locked} onChange={(event) => onChange(key, event.target.value)} />
+          <input type="number" min="0" step="any" value={scenarioData[key] ?? SIM_DEFAULTS[key] ?? ''} onChange={(event) => updateScenario(key, event.target.value)} />
           {suffix && <i>{suffix}</i>}
         </div>
       </label>
@@ -1400,17 +1406,17 @@ function SimulationPage({ data, editing, onChange }) {
       <div className="simulation-layout">
         <div className="simulation-controls-column">
           <section className="summary-panel">
-            <header><h2>Escenario</h2><p>Ajusta los detalles de la contratación.</p></header>
+            <header><h2>Escenario</h2><p>Ajusta los detalles de la contratación. Estos cambios solo afectan esta simulación.</p></header>
             <div className="simulation-field">
               <span>Empleados a contratar</span>
               <div className="choice-row">
-                {[1, 2, 3, 4, 5, 6].map((number) => <button key={number} className={count === number ? 'selected' : ''} aria-pressed={count === number} disabled={locked} onClick={() => onChange('n', String(number))}>{number}</button>)}
+                {[1, 2, 3, 4, 5, 6].map((number) => <button type="button" key={number} className={scenarioCount === number ? 'selected' : ''} aria-pressed={scenarioCount === number} onClick={() => updateScenario('n', String(number))}>{number}</button>)}
               </div>
             </div>
             <div className="simulation-field">
               <span>Rol</span>
               <div className="choice-row role-row">
-                {Object.entries({ sales: 'Ventas', support: 'Soporte', development: 'Desarrollo' }).map(([key, label]) => <button key={key} className={role === key ? 'selected' : ''} aria-pressed={role === key} disabled={locked} onClick={() => onChange('role', key)}>{label}</button>)}
+                {Object.entries({ sales: 'Ventas', support: 'Soporte', development: 'Desarrollo' }).map(([key, label]) => <button type="button" key={key} className={role === key ? 'selected' : ''} aria-pressed={role === key} onClick={() => updateScenario('role', key)}>{label}</button>)}
               </div>
             </div>
             {input('sal', 'Costo mensual por persona', '₡')}
