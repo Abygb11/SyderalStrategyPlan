@@ -2537,3 +2537,24 @@ select:focus-visible {
 .sidebar-compact .sidebar-controls {
   margin-left: 0;
 }
+
+/* Estado de guardado */
+.saved-status.status-readonly > span { background: #9ca3af; box-shadow: 0 0 0 3px #f1f2f4; }
+.saved-status.status-pending > span,
+.saved-status.status-saving > span { background: #e0a83a; box-shadow: 0 0 0 3px #fbf1dc; }
+.saved-status.status-error { color: #b42318; }
+.saved-status.status-error > span { background: #d9534f; box-shadow: 0 0 0 3px #fbe4e3; }
+
+/* Modo lectura: los campos se ven como texto, sin poder editarse */
+.summary-page input:disabled,
+.simulation-page input:disabled {
+  opacity: 1;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  cursor: default;
+}
+.summary-page input:disabled::placeholder,
+.simulation-page input:disabled::placeholder { color: transparent; -webkit-text-fill-color: transparent; }
+.simulation-page .choice-row button:disabled { cursor: default; }
+.simulation-page .choice-row button:disabled:not(.selected) { opacity: 0.55; }
+.primary-button:disabled { opacity: 0.7; cursor: wait; }

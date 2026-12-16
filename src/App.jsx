@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { descargarInforme } from './informePdf.js';
-import { SEED, guardarEnRaiz } from './persist.js';
+import { SEED, sinServidor, cargarDelServidor, verificarClave, guardarEnServidor, cambiarClave } from './persist.js';
 import {
   BarChart3,
   Check,
@@ -13,7 +13,6 @@ import {
   KeyRound,
   LayoutDashboard,
   LockKeyhole,
-  LogOut,
   Maximize2,
   Minimize2,
   PanelLeftClose,
@@ -25,10 +24,8 @@ import {
   X,
 } from 'lucide-react';
 
-const INITIAL_PASSWORD = 'Syderal!PlanEstrategia';
 const STORAGE_KEYS = {
   canvas: 'syderal-lean-canvas-homy',
-  password: 'syderal-access-password',
   legacy: 'syderal-homy-datos:v2',
   savedAt: 'syderal-guardado-en',
 };
@@ -427,13 +424,27 @@ function seedIsNewer() {
   return Boolean(SEED.guardadoEn) && SEED.guardadoEn > (Number(localStorage.getItem(STORAGE_KEYS.savedAt)) || 0);
 }
 
+function normalizarDatos(parsed) {
+  return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+    ? { ...HOMY_DEFAULTS, ...parsed }
+    : { ...HOMY_DEFAULTS };
+}
+
+function normalizarCanvas(parsed) {
+  return parsed.map((block) => ({
+    ...block,
+    content: typeof block.content === 'string' ? block.content : '',
+    subFields: Array.isArray(block.subFields) ? block.subFields : [],
+    metrics: Array.isArray(block.metrics) ? block.metrics : [],
+    charts: Array.isArray(block.charts) ? block.charts : [],
+    tables: Array.isArray(block.tables) ? block.tables : [],
+  }));
+}
+
 function loadLegacyData() {
   try {
     const saved = seedIsNewer() && SEED.datos ? JSON.stringify(SEED.datos) : localStorage.getItem(STORAGE_KEYS.legacy);
-    const parsed = saved ? JSON.parse(saved) : {};
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-      ? { ...HOMY_DEFAULTS, ...parsed }
-      : { ...HOMY_DEFAULTS };
+    return normalizarDatos(saved ? JSON.parse(saved) : {});
   } catch (error) {
     console.error('No se pudieron leer los datos de negocio guardados.', error);
     return { ...HOMY_DEFAULTS };
@@ -445,16 +456,7 @@ function loadCanvas() {
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) {
-        return parsed.map((block) => ({
-          ...block,
-          content: typeof block.content === 'string' ? block.content : '',
-          subFields: Array.isArray(block.subFields) ? block.subFields : [],
-          metrics: Array.isArray(block.metrics) ? block.metrics : [],
-          charts: Array.isArray(block.charts) ? block.charts : [],
-          tables: Array.isArray(block.tables) ? block.tables : [],
-        }));
-      }
+      if (Array.isArray(parsed)) return normalizarCanvas(parsed);
     } catch (error) {
       console.error('No se pudo leer el Lean Canvas guardado.', error);
     }
@@ -946,34 +948,41 @@ function CanvasDialog({ block, editing, onClose, onBlockChange, onAddMetric, onD
   );
 }
 
-function LoginScreen({ onLogin }) {
+function UnlockDialog({ onClose, onUnlock }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [visible, setVisible] = useState(false);
+  const [checking, setChecking] = useState(false);
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
-    if (!onLogin(password)) {
-      setError('La contraseña no es correcta.');
+    if (!password) {
+      setError('Escribe la contraseña.');
       return;
     }
-    setError('');
+    setChecking(true);
+    const message = await onUnlock(password);
+    setChecking(false);
+    if (message) setError(message);
   }
 
   return (
-    <main className="login-page">
-      <div className="login-orb login-orb-one" />
-      <div className="login-orb login-orb-two" />
-      <form className="login-card" onSubmit={submit}>
-        <div className="brand-mark login-brand"><BarChart3 size={22} /></div>
-        <span className="section-kicker">SYDERAL TECHNOLOGIES</span>
-        <h1>Plan de estrategia</h1>
-        <p>Ingresa tu contraseña para acceder al Lean Canvas.</p>
-        <label className="login-label" htmlFor="access-password">Contraseña</label>
+    <div className="dialog-backdrop settings-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+      <form className="password-dialog" onSubmit={submit}>
+        <div className="password-dialog-heading">
+          <div className="settings-icon"><LockKeyhole size={19} /></div>
+          <button className="icon-button" type="button" onClick={onClose} aria-label="Cerrar">
+            <X size={18} />
+          </button>
+        </div>
+        <span className="section-kicker">MODO EDICIÓN</span>
+        <h2>Ingresa la contraseña</h2>
+        <p>Para editar el plan de estrategia necesitas la contraseña. Los cambios se guardan para todos.</p>
+        <label className="login-label" htmlFor="edit-password">Contraseña</label>
         <div className="password-field">
           <LockKeyhole size={17} />
           <input
-            id="access-password"
+            id="edit-password"
             type={visible ? 'text' : 'password'}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
@@ -991,28 +1000,23 @@ function LoginScreen({ onLogin }) {
           </button>
         </div>
         {error && <p className="form-error" role="alert">{error}</p>}
-        <button className="primary-button login-submit" type="submit">
-          Entrar al canvas <ChevronRight size={17} />
+        <button className="primary-button" type="submit" disabled={checking}>
+          <Settings2 size={16} /> {checking ? 'Verificando…' : 'Empezar a editar'}
         </button>
-        <span className="login-footnote"><LockKeyhole size={13} /> Acceso privado al espacio de estrategia</span>
       </form>
-      <span className="login-copyright">© {new Date().getFullYear()} Syderal Technologies</span>
-    </main>
+    </div>
   );
 }
 
-function PasswordDialog({ currentPassword, onClose, onSave }) {
+function PasswordDialog({ onClose, onSave }) {
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
-    if (current !== currentPassword) {
-      setError('La contraseña actual no coincide.');
-      return;
-    }
     if (next.length < 8) {
       setError('La nueva contraseña debe tener al menos 8 caracteres.');
       return;
@@ -1021,7 +1025,10 @@ function PasswordDialog({ currentPassword, onClose, onSave }) {
       setError('Las contraseñas nuevas no coinciden.');
       return;
     }
-    onSave(next);
+    setSaving(true);
+    const message = await onSave(current, next);
+    setSaving(false);
+    if (message) setError(message);
   }
 
   return (
@@ -1035,12 +1042,12 @@ function PasswordDialog({ currentPassword, onClose, onSave }) {
         </div>
         <span className="section-kicker">SEGURIDAD</span>
         <h2>Actualizar contraseña</h2>
-        <p>Cambia la contraseña que protege este espacio de trabajo.</p>
+        <p>Cambia la contraseña que se pide para editar.</p>
         <label>Contraseña actual<input type="password" value={current} onChange={(event) => setCurrent(event.target.value)} autoComplete="current-password" /></label>
         <label>Nueva contraseña<input type="password" value={next} onChange={(event) => setNext(event.target.value)} autoComplete="new-password" /></label>
         <label>Confirmar nueva contraseña<input type="password" value={confirm} onChange={(event) => setConfirm(event.target.value)} autoComplete="new-password" /></label>
         {error && <p className="form-error" role="alert">{error}</p>}
-        <button className="primary-button" type="submit"><Check size={16} /> Guardar contraseña</button>
+        <button className="primary-button" type="submit" disabled={saving}><Check size={16} /> {saving ? 'Guardando…' : 'Guardar contraseña'}</button>
       </form>
     </div>
   );
@@ -1059,7 +1066,8 @@ function numericValue(source, key) {
   return Number.isFinite(value) ? Math.max(0, value) : 0;
 }
 
-function SummaryPage({ canvas, data, onChange, onNavigate }) {
+function SummaryPage({ canvas, data, editing, onChange, onNavigate }) {
+  const locked = !editing;
   const filled = canvas.filter((block) => block.content.trim()).length;
   const clients = numericValue(data, 'a_c0');
   const arpa = numericValue(data, 'a_arpa');
@@ -1078,6 +1086,7 @@ function SummaryPage({ canvas, data, onChange, onNavigate }) {
           type={type}
           value={data[key] ?? ''}
           placeholder={placeholder}
+          disabled={locked}
           onChange={(event) => onChange(key, event.target.value)}
         />
       </label>
@@ -1152,6 +1161,7 @@ function SummaryPage({ canvas, data, onChange, onNavigate }) {
                   aria-label={`Categoría de costo ${index + 1}`}
                   value={data[`cn${index}`] ?? ''}
                   placeholder={`Categoría ${index + 1}`}
+                  disabled={locked}
                   onChange={(event) => onChange(`cn${index}`, event.target.value)}
                 />
                 <label><input
@@ -1161,6 +1171,7 @@ function SummaryPage({ canvas, data, onChange, onNavigate }) {
                   max="100"
                   step="any"
                   value={data[`cp${index}`] ?? ''}
+                  disabled={locked}
                   onChange={(event) => onChange(`cp${index}`, event.target.value)}
                 /><span>%</span></label>
               </div>
@@ -1187,8 +1198,8 @@ function SummaryPage({ canvas, data, onChange, onNavigate }) {
               <div className="market-row" key={key}>
                 <div className="market-row-heading"><strong>{title}</strong>{key !== 'tam' && tam > 0 && value > 0 && <span>{(value / tam * 100).toFixed(1)}% del TAM</span>}</div>
                 <div className="market-inputs">
-                  <input type="number" min="0" value={data[`m_${key}`] ?? ''} placeholder="Cantidad" aria-label={`Cantidad ${key.toUpperCase()}`} onChange={(event) => onChange(`m_${key}`, event.target.value)} />
-                  <input value={data[`md_${key}`] ?? ''} placeholder={placeholder} aria-label={`Descripción ${key.toUpperCase()}`} onChange={(event) => onChange(`md_${key}`, event.target.value)} />
+                  <input type="number" min="0" value={data[`m_${key}`] ?? ''} placeholder="Cantidad" aria-label={`Cantidad ${key.toUpperCase()}`} disabled={locked} onChange={(event) => onChange(`m_${key}`, event.target.value)} />
+                  <input value={data[`md_${key}`] ?? ''} placeholder={placeholder} aria-label={`Descripción ${key.toUpperCase()}`} disabled={locked} onChange={(event) => onChange(`md_${key}`, event.target.value)} />
                 </div>
                 <div className="market-bar"><span style={{ width: `${ratio}%` }} /></div>
                 {key === 'som' && numericValue(data, 'm_sam') > 0 && value > numericValue(data, 'm_sam') && <small className="form-error">El SOM no puede superar al SAM.</small>}
@@ -1203,8 +1214,8 @@ function SummaryPage({ canvas, data, onChange, onNavigate }) {
         <div className="problem-number-grid">
           {[0, 1, 2].map((index) => (
             <div key={index}>
-              <input value={data[`fv${index}`] ?? ''} placeholder="Cifra" aria-label={`Cifra ${index + 1}`} onChange={(event) => onChange(`fv${index}`, event.target.value)} />
-              <input value={data[`ft${index}`] ?? ''} placeholder="Qué significa y fuente" aria-label={`Descripción y fuente ${index + 1}`} onChange={(event) => onChange(`ft${index}`, event.target.value)} />
+              <input value={data[`fv${index}`] ?? ''} placeholder="Cifra" aria-label={`Cifra ${index + 1}`} disabled={locked} onChange={(event) => onChange(`fv${index}`, event.target.value)} />
+              <input value={data[`ft${index}`] ?? ''} placeholder="Qué significa y fuente" aria-label={`Descripción y fuente ${index + 1}`} disabled={locked} onChange={(event) => onChange(`ft${index}`, event.target.value)} />
             </div>
           ))}
         </div>
@@ -1242,7 +1253,8 @@ function runScenario(count, role, data) {
   return result;
 }
 
-function SimulationPage({ data, onChange }) {
+function SimulationPage({ data, editing, onChange }) {
+  const locked = !editing;
   const count = Math.min(6, Math.max(1, Number.parseInt(data.n, 10) || 2));
   const role = ['sales', 'support', 'development'].includes(data.role) ? data.role : 'sales';
   const withHire = runScenario(count, role, data);
@@ -1272,7 +1284,7 @@ function SimulationPage({ data, onChange }) {
         <span>{label}</span>
         <div className="simulation-input-wrap">
           {prefix && <i>{prefix}</i>}
-          <input type="number" min="0" step="any" value={data[key] ?? SIM_DEFAULTS[key] ?? ''} onChange={(event) => onChange(key, event.target.value)} />
+          <input type="number" min="0" step="any" value={data[key] ?? SIM_DEFAULTS[key] ?? ''} disabled={locked} onChange={(event) => onChange(key, event.target.value)} />
           {suffix && <i>{suffix}</i>}
         </div>
       </label>
@@ -1308,13 +1320,13 @@ function SimulationPage({ data, onChange }) {
             <div className="simulation-field">
               <span>Empleados a contratar</span>
               <div className="choice-row">
-                {[1, 2, 3, 4, 5, 6].map((number) => <button key={number} className={count === number ? 'selected' : ''} aria-pressed={count === number} onClick={() => onChange('n', String(number))}>{number}</button>)}
+                {[1, 2, 3, 4, 5, 6].map((number) => <button key={number} className={count === number ? 'selected' : ''} aria-pressed={count === number} disabled={locked} onClick={() => onChange('n', String(number))}>{number}</button>)}
               </div>
             </div>
             <div className="simulation-field">
               <span>Rol</span>
               <div className="choice-row role-row">
-                {Object.entries({ sales: 'Ventas', support: 'Soporte', development: 'Desarrollo' }).map(([key, label]) => <button key={key} className={role === key ? 'selected' : ''} aria-pressed={role === key} onClick={() => onChange('role', key)}>{label}</button>)}
+                {Object.entries({ sales: 'Ventas', support: 'Soporte', development: 'Desarrollo' }).map(([key, label]) => <button key={key} className={role === key ? 'selected' : ''} aria-pressed={role === key} disabled={locked} onClick={() => onChange('role', key)}>{label}</button>)}
               </div>
             </div>
             {input('sal', 'Costo mensual por persona', '₡')}
@@ -1396,12 +1408,18 @@ function SimulationPage({ data, onChange }) {
 function App() {
   const [canvas, setCanvas] = useState(loadCanvas);
   const [legacyData, setLegacyData] = useState(loadLegacyData);
-  const [password, setPassword] = useState(() => localStorage.getItem(STORAGE_KEYS.password) || INITIAL_PASSWORD);
-  const [authenticated, setAuthenticated] = useState(false);
   const [expandedId, setExpandedId] = useState(null);
   const [editing, setEditing] = useState(false);
+  const [unlockDialog, setUnlockDialog] = useState(false);
+  const [saveStatus, setSaveStatus] = useState('saved');
   const [sidebar, setSidebar] = useState('full');
   const [passwordDialog, setPasswordDialog] = useState(false);
+  // Contraseña de la sesión de edición actual (solo en memoria).
+  const passwordRef = useRef(null);
+  const skipSaveRef = useRef(false);
+  const saveTimerRef = useRef(null);
+  const latestRef = useRef({ canvas, legacyData });
+  latestRef.current = { canvas, legacyData };
   const [activePage, setActivePage] = useState(() => {
     const page = window.location.hash.slice(1);
     return ['resumen', 'canvas', 'simulacion'].includes(page) ? page : 'resumen';
@@ -1432,17 +1450,99 @@ function App() {
     } catch (error) {
       console.error('No se pudo registrar la fecha de guardado.', error);
     }
-    guardarEnRaiz(canvas, legacyData);
+    // Los datos recién traídos del servidor no se vuelven a enviar.
+    if (skipSaveRef.current) {
+      skipSaveRef.current = false;
+      return;
+    }
+    // Solo se guarda en el servidor mientras la edición está desbloqueada.
+    if (!passwordRef.current || sinServidor) return;
+    setSaveStatus('pending');
+    clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(saveNow, 700);
   }, [canvas, legacyData]);
 
+  // Al abrir la app, trae la versión guardada en el servidor (la misma para todos).
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.password, password);
-    } catch (error) {
-      console.error('No se pudo guardar la contraseña.', error);
-      setNotice('No se pudo guardar la contraseña en este navegador.');
+    let cancelled = false;
+    cargarDelServidor()
+      .then((estado) => {
+        if (cancelled || passwordRef.current || !estado?.guardadoEn || !Array.isArray(estado.canvas)) return;
+        skipSaveRef.current = true;
+        setCanvas(normalizarCanvas(estado.canvas));
+        setLegacyData(normalizarDatos(estado.datos));
+      })
+      .catch((error) => console.error('No se pudieron cargar los datos del servidor.', error));
+    return () => { cancelled = true; };
+  }, []);
+
+  // Avisa antes de cerrar la pestaña si hay cambios sin guardar.
+  useEffect(() => {
+    if (saveStatus !== 'pending' && saveStatus !== 'saving' && saveStatus !== 'error') return undefined;
+    function warn(event) {
+      event.preventDefault();
+      event.returnValue = '';
     }
-  }, [password]);
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [saveStatus]);
+
+  async function saveNow() {
+    clearTimeout(saveTimerRef.current);
+    const password = passwordRef.current;
+    if (!password || sinServidor) return true;
+    const { canvas: currentCanvas, legacyData: currentData } = latestRef.current;
+    setSaveStatus('saving');
+    try {
+      await guardarEnServidor(password, currentCanvas, currentData);
+      // Si hubo más cambios mientras se guardaba, quedan pendientes.
+      if (latestRef.current.canvas !== currentCanvas || latestRef.current.legacyData !== currentData) {
+        setSaveStatus('pending');
+        saveTimerRef.current = setTimeout(saveNow, 700);
+      } else {
+        setSaveStatus('saved');
+      }
+      return true;
+    } catch (error) {
+      console.error('No se pudieron guardar los cambios.', error);
+      setSaveStatus('error');
+      setNotice(error.status === 401
+        ? 'La contraseña cambió. Vuelve a entrar al modo edición para guardar.'
+        : 'No se pudieron guardar los cambios en el servidor. Revisa tu conexión e inténtalo de nuevo.');
+      return false;
+    }
+  }
+
+  function startEditing() {
+    if (sinServidor) {
+      setEditing(true);
+      return;
+    }
+    setUnlockDialog(true);
+  }
+
+  async function unlock(password) {
+    try {
+      await verificarClave(password);
+    } catch (error) {
+      return error.status === 401 ? 'La contraseña no es correcta.' : error.message;
+    }
+    passwordRef.current = password;
+    setUnlockDialog(false);
+    setEditing(true);
+    setSaveStatus('saved');
+    return null;
+  }
+
+  async function finishEditing() {
+    if (saveStatus === 'pending' || saveStatus === 'saving' || saveStatus === 'error') {
+      const ok = await saveNow();
+      if (!ok) return;
+    }
+    passwordRef.current = null;
+    setEditing(false);
+    setPasswordDialog(false);
+  }
 
   useEffect(() => {
     function syncPage() {
@@ -1503,14 +1603,6 @@ function App() {
 
   const expandedBlock = canvas.find((block) => block.id === expandedId);
 
-  if (!authenticated) {
-    return <LoginScreen onLogin={(attempt) => {
-      if (attempt !== password) return false;
-      setAuthenticated(true);
-      return true;
-    }} />;
-  }
-
   return (
     <div className={`app-shell ${sidebar === 'hidden' ? 'sidebar-hidden' : ''} ${sidebar === 'compact' ? 'sidebar-compact' : ''}`}>
       {sidebar !== 'hidden' && (
@@ -1548,12 +1640,6 @@ function App() {
               {sidebar === 'full' && <span>Simulación</span>}
             </button>
           </nav>
-          <div className="sidebar-bottom">
-            <button className="nav-item logout-item" onClick={() => { setAuthenticated(false); setExpandedId(null); }} title="Cerrar sesión">
-              <LogOut size={18} />
-              {sidebar === 'full' && <span>Cerrar sesión</span>}
-            </button>
-          </div>
         </aside>
       )}
 
@@ -1570,20 +1656,27 @@ function App() {
             <strong>{activePage === 'resumen' ? 'Resumen' : activePage === 'simulacion' ? 'Simulación' : 'Lean Canvas'}</strong>
           </div>
           <div className="topbar-actions">
-            <span className="saved-status"><span /> Guardado automáticamente</span>
-            {activePage === 'canvas' && (
-              <button className={`edit-button ${editing ? 'is-editing' : ''}`} onClick={() => setEditing((current) => !current)}>
-                <Settings2 size={16} /> {editing ? 'Terminar edición' : 'Editar canvas'}
-              </button>
-            )}
+            <span className={`saved-status status-${editing ? saveStatus : 'readonly'}`}>
+              <span />
+              {!editing ? 'Modo lectura'
+                : sinServidor ? 'Guardado en este navegador'
+                : saveStatus === 'saved' ? 'Cambios guardados'
+                : saveStatus === 'error' ? 'Error al guardar'
+                : 'Guardando…'}
+            </span>
+            <button className={`edit-button ${editing ? 'is-editing' : ''}`} onClick={editing ? finishEditing : startEditing}>
+              {editing ? <Check size={16} /> : <Settings2 size={16} />} {editing ? 'Terminar edición' : 'Editar'}
+            </button>
             {activePage === 'canvas' && (
               <button className="pdf-button" onClick={() => descargarInforme({ canvas, data: legacyData, helpers: { numericValue, formatCurrency, runScenario } })}>
                 <Download size={16} /> <span>Descargar PDF</span>
               </button>
             )}
-            <button className="topbar-icon-button" onClick={() => setPasswordDialog(true)} aria-label="Cambiar contraseña" title="Cambiar contraseña">
-              <KeyRound size={17} />
-            </button>
+            {editing && !sinServidor && (
+              <button className="topbar-icon-button" onClick={() => setPasswordDialog(true)} aria-label="Cambiar contraseña" title="Cambiar contraseña">
+                <KeyRound size={17} />
+              </button>
+            )}
             {sidebar === 'compact' && <button className="topbar-icon-button compact-hide" onClick={() => setSidebar('hidden')} aria-label="Ocultar barra lateral" title="Ocultar barra lateral"><PanelLeftClose size={17} /></button>}
           </div>
         </header>
@@ -1597,11 +1690,11 @@ function App() {
           )}
 
           {activePage === 'resumen' && (
-            <SummaryPage canvas={canvas} data={legacyData} onChange={updateLegacyData} onNavigate={navigate} />
+            <SummaryPage canvas={canvas} data={legacyData} editing={editing} onChange={updateLegacyData} onNavigate={navigate} />
           )}
 
           {activePage === 'simulacion' && (
-            <SimulationPage data={legacyData} onChange={updateLegacyData} />
+            <SimulationPage data={legacyData} editing={editing} onChange={updateLegacyData} />
           )}
 
           {activePage === 'canvas' && (
@@ -1704,7 +1797,7 @@ function App() {
               </div>
 
               <footer className="canvas-footer">
-                <span><LockKeyhole size={13} /> Tu estrategia se guarda en este navegador</span>
+                <span><LockKeyhole size={13} /> {sinServidor ? 'Tu estrategia se guarda en este navegador' : 'Los cambios se guardan en línea para todos'}</span>
                 <span>Syderal Technologies <span className="footer-separator">·</span> Lean Canvas</span>
               </footer>
             </section>
@@ -1747,14 +1840,23 @@ function App() {
         />
       )}
 
+      {unlockDialog && (
+        <UnlockDialog onClose={() => setUnlockDialog(false)} onUnlock={unlock} />
+      )}
+
       {passwordDialog && (
         <PasswordDialog
-          currentPassword={password}
           onClose={() => setPasswordDialog(false)}
-          onSave={(nextPassword) => {
-            setPassword(nextPassword);
+          onSave={async (currentPassword, nextPassword) => {
+            try {
+              await cambiarClave(currentPassword, nextPassword);
+            } catch (error) {
+              return error.status === 401 ? 'La contraseña actual no coincide.' : error.message;
+            }
+            passwordRef.current = nextPassword;
             setPasswordDialog(false);
             setNotice('La contraseña se actualizó correctamente.');
+            return null;
           }}
         />
       )}
